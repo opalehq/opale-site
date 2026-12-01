@@ -1,7 +1,7 @@
 # Opale
 
 The site of the Opale family: free, self-hosted software for the homelab. Each program has its own site
-([S.O.K](https://sokfromsokteam.vercel.app), [Fret](https://fretfromsokteam.vercel.app)); this one tells the story of the
+([S.O.K](https://sok.opalehq.dev), [Fret](https://fret.opalehq.dev)); this one tells the story of the
 family. It is black and white: the colour comes from the programs.
 
 Built with [Astro](https://astro.build) and Tailwind CSS 4, served as static pages.
