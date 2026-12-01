@@ -1,0 +1,149 @@
+---
+// The colours: each program of the family, its stone, its sheet, how to install it.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Render from '../components/Render.astro';
+import { langOf } from '../i18n/config';
+import { t, fill } from '../i18n';
+import { PRODUCTS, host } from '../lib/family';
+import { latestVersions } from '../lib/releases';
+
+const lang = langOf(Astro.url.pathname);
+const text = t(lang);
+const c = text.colors;
+const versions = await latestVersions();
+---
+
+<BaseLayout title={c.title} description={c.description} page="/colors" ticks={text.chrome.colors} hud={text.chrome.colors} preload="noble">
+  <section class="c-hero" data-hud={c.hero.hud}>
+    <div class="stone"><Render name="noble" alt={c.hero.alt} eager /></div>
+    <p class="lead">{c.hero.lead}</p>
+    <h1 class="d stair">
+      <span>{c.hero.lines[0]}</span><span class="b m">{c.hero.lines[1]}</span><span class="b m">{c.hero.lines[2]}</span>
+    </h1>
+  </section>
+
+  {PRODUCTS.map((p, i) => {
+    const own = c[p.id];
+    const role = text.products[p.id];
+    return (
+      <section class:list={['prod', { flip: i % 2 === 1 }]} id={p.id} data-hud={`${p.no} · ${fill(text.products.fireHex, { hex: p.color.toUpperCase() })}`}>
+        <div class="row6">
+          <div class="pic">
+            <div class="ghost d" aria-hidden="true">{p.no}</div>
+            <Render name={p.render} alt={role.alt} />
+          </div>
+          <div class="txt rise">
+            <p class="mono"><span class="dot" style={`--c:${p.color}`}></span>{p.no} · {role.role} · {role.fire}</p>
+            <h2 class="d">{p.name}</h2>
+            <p class="say muted">{own.say}</p>
+            <ul class="does">
+              {own.does.map((line, n) => <li><i>{String(n + 1).padStart(2, '0')}</i>{line}</li>)}
+            </ul>
+            {p.id === 'sok' && <p class="ba">Films/Sintel (2010)/Sintel (2010).mkv<small>{c.sok.was}</small></p>}
+            <dl class="sheet">
+              <div><dt>{c.version}</dt><dd>{versions[p.id]}</dd></div>
+              {own.sheet.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+            </dl>
+            <p class="cmd" set:html={p.install} />
+            <div class="acts">
+              <a class="key" href={p.site}>{fill(text.products.seeSite, { name: p.name })}</a>
+              <a class="link" href={`https://github.com/${p.repo}`}>{text.products.source}</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    );
+  })}
+
+  <section class="next" data-hud={c.next.hud}>
+    <div class="row6">
+      <div class="pic"><Render name="commune" alt="" /></div>
+      <div class="txt rise">
+        <p class="mono">{c.next.tag}</p>
+        <h2 class="d" set:html={c.next.title} />
+        <p class="muted">{c.next.text}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="all" data-hud={c.all.hud}>
+    <h2 class="d rise">{c.all.title}</h2>
+    <div class="table rise" role="table" aria-label={c.all.label}>
+      <div class="tr h mono" role="row">{c.all.heads.map((head) => <span role="columnheader">{head}</span>)}</div>
+      {PRODUCTS.map((p) => (
+        <div class="tr" role="row">
+          <span class="mono" role="cell"><span class="dot" style={`--c:${p.color}`}></span>{p.no}</span>
+          <span class="n" role="cell">{p.name}</span>
+          <span class="muted" role="cell">{text.products[p.id].role}</span>
+          <span class="code" role="cell">{versions[p.id]}</span>
+          <span class="code" role="cell">{p.license}</span>
+          <span role="cell"><a class="link" href={p.site}>{host(p.site)}</a></span>
+        </div>
+      ))}
+      <div class="tr off" role="row">
+        <span class="mono" role="cell">003</span><span class="n" role="cell">{c.all.soon}</span><span role="cell">{c.all.soonRole}</span>
+        <span class="code" role="cell">—</span><span class="code" role="cell">—</span><span role="cell">—</span>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style is:global>
+  /* Hero: the count, set in type, the stone cropped at the edge. */
+  .c-hero { position: relative; height: 100vh; min-height: 680px; overflow: hidden; }
+  .c-hero .stone { position: absolute; right: -10vw; top: 6vh; width: min(62vw, 980px); }
+  .c-hero h1 { position: absolute; left: var(--gut); right: var(--gut); bottom: 10vh; font-size: clamp(60px, 10.4vw, 190px); }
+  .c-hero h1 .b { --at: 1; }
+  .c-hero h1 .m { color: var(--muted); }
+  .c-hero .lead { position: absolute; top: 104px; left: calc(var(--gut) + 12px); width: min(36ch, 40vw); color: var(--muted); }
+
+  /* One program: the stone in its colour on one side, its sheet on the other. */
+  .prod { position: relative; min-height: 118vh; padding: 16vh 0 12vh; display: grid; align-items: center; }
+  .prod .row6 { align-items: center; }
+  .prod .pic { grid-column: 1 / span 3; position: relative; }
+  .prod .ghost { position: absolute; left: 50%; top: 50%; translate: -50% -55%; font-size: clamp(140px, 22vw, 380px); color: var(--ink); opacity: 0.07; white-space: nowrap; pointer-events: none; }
+  .prod .pic img { position: relative; }
+  .prod .txt { grid-column: 4 / span 3; display: grid; gap: 26px; align-content: center; }
+  .prod.flip .pic { grid-column: 4 / span 3; grid-row: 1; }
+  .prod.flip .txt { grid-column: 1 / span 3; grid-row: 1; }
+  .prod h2 { font-size: clamp(72px, 9vw, 160px); margin-top: -6px; }
+  .prod .say { font-size: 18px; line-height: 1.5; max-width: 32ch; }
+  .does { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .does li { display: grid; grid-template-columns: 44px 1fr; padding: 11px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+  .does li i { font: 400 11px/1.9 var(--mono); color: var(--faint); font-style: normal; }
+  .ba { font: 400 13px/1.5 var(--mono); overflow-wrap: anywhere; }
+  .ba small { display: block; color: var(--faint); font-size: 12px; }
+  .cmd { font: 400 13px/1.5 var(--mono); color: var(--muted); padding: 12px 14px; border: 1px solid var(--line-strong); border-radius: 8px; overflow-x: auto; white-space: nowrap; }
+  .cmd b { color: var(--ink); font-weight: 400; }
+  .prod .acts { display: flex; gap: 28px; align-items: center; flex-wrap: wrap; }
+
+  .next { min-height: 80vh; display: grid; align-items: center; }
+  .next .pic { grid-column: 2 / span 2; }
+  .next .pic img { filter: brightness(0.32) contrast(1.1); }
+  .next .txt { grid-column: 4 / span 3; }
+  .next h2 { font-size: clamp(48px, 6vw, 104px); margin-top: 22px; }
+  .next h2 span { color: var(--muted); }
+  .next .txt > p.muted { margin-top: 22px; max-width: 34ch; }
+
+  /* All of them, in one calm table. */
+  .all { padding: 14vh 0 18vh; }
+  .all h2 { font-size: clamp(40px, 4.6vw, 80px); margin: 0 calc(var(--gut) + 12px) 6vh; }
+  .table { margin-inline: var(--gut); border-top: 1px solid var(--line-strong); }
+  .tr { display: grid; grid-template-columns: repeat(var(--cols), 1fr); border-bottom: 1px solid var(--line); padding: 18px 0; align-items: baseline; }
+  .tr > * { padding-inline: 12px; min-width: 0; overflow-wrap: anywhere; }
+  .tr.h { padding: 12px 0; }
+  .tr .n { font-size: 26px; letter-spacing: -0.03em; }
+  .tr.off { color: var(--faint); }
+
+  @media (max-width: 900px) {
+    .c-hero .stone { right: -30vw; width: 120vw; top: auto; bottom: 22vh; }
+    .c-hero h1 { font-size: clamp(48px, 14vw, 96px); }
+    .c-hero .lead { width: auto; right: calc(var(--gut) + 12px); }
+    .prod { min-height: 0; }
+    .prod .pic, .prod.flip .pic, .prod .txt, .prod.flip .txt, .next .pic, .next .txt { grid-column: 1 / -1; grid-row: auto; }
+    .prod .txt { margin-top: 24px; }
+    .tr { grid-template-columns: 1fr 1fr; row-gap: 4px; }
+    .tr.h { display: none; }
+    .tr > :last-child { grid-column: 1 / -1; overflow-wrap: normal; }
+  }
+</style>

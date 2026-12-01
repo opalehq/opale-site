@@ -1,0 +1,28 @@
+---
+// A 3D render of the stone, lit for the theme of the page: a black studio in
+// the dark theme, a bright room in the light one (public/img/<name>[-light].webp).
+interface Props {
+  name: string;
+  alt: string;
+  class?: string;
+  /** The first image of the page: loaded at once. */
+  eager?: boolean;
+  /** Only one lighting exists (the silica is always a dark room). */
+  darkOnly?: boolean;
+}
+const { name, alt, class: className = 'render', eager = false, darkOnly = false } = Astro.props;
+---
+
+<picture>
+  {!darkOnly && <source srcset={`/img/${name}-light.webp`} media="(prefers-color-scheme: light)" type="image/webp" />}
+  <img
+    class={className}
+    src={`/img/${name}.webp`}
+    alt={alt}
+    width="1600"
+    height="1000"
+    loading={eager ? 'eager' : 'lazy'}
+    decoding={eager ? 'sync' : 'async'}
+    fetchpriority={eager ? 'high' : undefined}
+  />
+</picture>

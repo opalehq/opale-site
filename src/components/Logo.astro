@@ -1,0 +1,9 @@
+---
+// The wordmark: Geist 500 outlines, a drawn O with its crescent of light (variant B1).
+// Decorative here: the link around it carries the name.
+import raw from '../assets/opale.svg?raw';
+
+const svg = raw.replace(' role="img" aria-label="Opale"', '').replace('<svg ', '<svg class="logo" aria-hidden="true" focusable="false" ');
+---
+
+<Fragment set:html={svg} />

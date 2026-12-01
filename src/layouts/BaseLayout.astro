@@ -1,0 +1,217 @@
+---
+// The frame of every page: the grid, the grain, the header set on the grid,
+// the corners (where you are, what you are looking at), the footer.
+import '../styles/global.css';
+import Logo from '../components/Logo.astro';
+import { LANGUAGES, LANGUAGE_NAMES, LOCALES, langOf, localize, unlocalize, type Lang } from '../i18n/config';
+import { t } from '../i18n';
+import { GITHUB } from '../lib/family';
+
+interface Props {
+  title: string;
+  description: string;
+  /** The page, for the current link of the header: '/colors', '/cut'… */
+  page: string;
+  /** The label next to the progress ticks, top right. */
+  ticks: string;
+  /** The corner, bottom left: the name of the page. Pages with chapters update it. */
+  hud: string;
+  noindex?: boolean;
+  /** An image to fetch first (the render of the first screen). */
+  preload?: string;
+}
+
+const lang = langOf(Astro.url.pathname);
+const text = t(lang);
+const { title, description, page, ticks, hud, noindex = false, preload } = Astro.props;
+
+const site = Astro.site!;
+const canonical = new URL(Astro.url.pathname, site);
+const image = new URL('/og-image.png', site);
+const path = unlocalize(Astro.url.pathname);
+const alternates = LANGUAGES.map((other) => ({ lang: other, href: new URL(localize(path, other), site).href }));
+const ogLocale = (l: Lang) => LOCALES[l].replace('-', '_');
+
+const nav = [
+  { href: '/colors', label: text.chrome.colors },
+  { href: '/cut', label: text.chrome.cut },
+  { href: '/journal', label: text.chrome.journal },
+  { href: '/mine', label: text.chrome.mine },
+];
+const more = [
+  { href: '/about', label: text.chrome.about },
+  { href: '/legal', label: text.chrome.legal },
+];
+const feed = new URL(localize('/journal.xml', lang), site).href;
+---
+
+<!doctype html>
+<html lang={lang} class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    {!noindex && alternates.map((alt) => <link rel="alternate" hreflang={alt.lang} href={alt.href} />)}
+    {!noindex && <link rel="alternate" hreflang="x-default" href={new URL(path, site).href} />}
+    <link rel="alternate" type="application/rss+xml" title={text.journal.feed.title} href={feed} />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#f4f3ef" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#080808" media="(prefers-color-scheme: dark)" />
+    <link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
+    {preload && <link rel="preload" as="image" href={`/img/${preload}.webp`} media="(prefers-color-scheme: dark)" />}
+    {preload && <link rel="preload" as="image" href={`/img/${preload}-light.webp`} media="(prefers-color-scheme: light)" />}
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Opale" />
+    <meta property="og:locale" content={ogLocale(lang)} />
+    {LANGUAGES.filter((other) => other !== lang).map((other) => <meta property="og:locale:alternate" content={ogLocale(other)} />)}
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={text.meta.imageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <script is:inline>document.documentElement.classList.remove('no-js');</script>
+  </head>
+  <body>
+    <a class="skip" href="#main">{text.chrome.skip}</a>
+    <div class="grid6" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="grain" aria-hidden="true"></div>
+
+    <header class="top-bar">
+      <a class="mark" href={localize('/', lang)} aria-label={text.chrome.home}><Logo /></a>
+      {nav.map((item) => (
+        <a class="nav" href={localize(item.href, lang)} aria-current={page === item.href ? 'page' : undefined}>{item.label}</a>
+      ))}
+      <div class="ticks" aria-hidden="true"><span id="tickLabel">{ticks}</span><span class="bar"><i id="prog"></i></span></div>
+      <button class="menu-open" type="button" aria-expanded="false" aria-controls="menu" data-close={text.chrome.close}>{text.chrome.menu}</button>
+    </header>
+
+    <div class="menu" id="menu" hidden>
+      <nav aria-label={text.chrome.nav}>
+        <ul>
+          {[...nav, ...more].map((item) => (
+            <li><a href={localize(item.href, lang)} aria-current={page === item.href ? 'page' : undefined}>{item.label}</a></li>
+          ))}
+        </ul>
+      </nav>
+      <p class="langs mono">
+        {LANGUAGES.map((other) => (
+          <a href={localize(path, other)} hreflang={other} lang={other} aria-current={other === lang ? 'true' : undefined}>{LANGUAGE_NAMES[other]}</a>
+        ))}
+      </p>
+    </div>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="site-foot">
+      <span>Opale</span>
+      {more.map((item) => <a href={localize(item.href, lang)}>{item.label}</a>)}
+      <a href={localize('/mine', lang)}>{text.chrome.mine}</a>
+      <a href={GITHUB}>{text.chrome.github}</a>
+      <span class="langs" role="group" aria-label={text.chrome.language}>
+        {LANGUAGES.map((other) => (
+          <a href={localize(path, other)} hreflang={other} lang={other} aria-current={other === lang ? 'true' : undefined}>{other.toUpperCase()}</a>
+        ))}
+      </span>
+      <span class="credit">{text.chrome.credit}</span>
+    </footer>
+
+    <div class="hud l mono" id="hudL"><b>{hud}</b></div>
+    <div class="hud r mono" id="hudR" aria-hidden="true"></div>
+
+    <style is:global>
+      .top-bar { position: fixed; top: 0; left: var(--gut); right: var(--gut); z-index: 6; display: grid; grid-template-columns: repeat(var(--cols), 1fr);
+        height: 56px; align-items: center; border-bottom: 1px solid var(--line); mix-blend-mode: difference; color: #f3f2ef; }
+      .top-bar > * { padding-left: 12px; position: relative; font-size: 13px; }
+      .top-bar > :not(.menu-open)::before { content: ""; position: absolute; left: 0; bottom: -18px; height: 8px; border-left: 1px solid currentColor; opacity: 0.6; }
+      .top-bar a { transition: opacity 160ms ease; }
+      .top-bar a:hover { opacity: 0.7; }
+      .top-bar a[aria-current="page"]::after { content: ""; position: absolute; left: 12px; right: 12px; bottom: -19px; border-bottom: 1px solid currentColor; }
+      .mark { display: flex; align-items: center; }
+      .mark .logo { height: 20px; width: auto; display: block; }
+      .ticks { display: flex; align-items: center; gap: 10px; font: 400 11px/1 var(--mono); letter-spacing: 0.04em; text-transform: uppercase; }
+      /* The empty ticks are faint, the ticks already passed are lit (the opacity is on the colour, not on the bar, so the lit part shows). */
+      .ticks .bar { flex: 1; height: 10px; margin-right: 12px; background: repeating-linear-gradient(90deg, rgba(243,242,239,0.28) 0 1px, transparent 1px 5px); position: relative; }
+      .ticks .bar i { position: absolute; inset: 0 auto 0 0; width: var(--prog, 0%); background: repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px 5px); }
+      .menu-open { display: none; font: 500 13px/1 var(--ui); color: inherit; background: none; border: 0; padding: 12px 12px; margin: 0; cursor: pointer; justify-self: end; z-index: 9; }
+
+      /* The menu on a phone: the whole screen, the pages set large. */
+      .menu { position: fixed; inset: 0; z-index: 8; background: var(--bg); padding: 96px calc(var(--gut) + 12px) 40px; display: grid; align-content: space-between; overflow-y: auto; }
+      .menu[hidden] { display: none; }
+      .menu ul { list-style: none; margin: 0; padding: 0; display: grid; }
+      .menu li a { display: block; padding: 10px 0; border-bottom: 1px solid var(--line); font: 400 clamp(34px, 9vw, 52px)/1.05 var(--ui); letter-spacing: -0.045em; }
+      .menu li a[aria-current="page"] { color: var(--muted); }
+      .menu .langs { display: flex; gap: 18px; margin-top: 32px; }
+      .menu .langs a[aria-current] { color: var(--ink); }
+
+      .site-foot { position: relative; z-index: 5; display: grid; grid-template-columns: repeat(var(--cols), 1fr); row-gap: 14px; margin-inline: var(--gut); border-top: 1px solid var(--line);
+        padding: 22px 0 72px; font: 400 11px/1.6 var(--mono); text-transform: uppercase; letter-spacing: 0.04em; color: var(--faint); }
+      .site-foot > * { padding-inline: 12px; }
+      .site-foot a:hover { color: var(--ink); }
+      .site-foot .langs { display: flex; gap: 12px; }
+      .site-foot .langs a[aria-current] { color: var(--ink); }
+      .site-foot .credit { grid-column: 6; }
+
+      @media (max-width: 900px) {
+        .top-bar > :is(.nav, .ticks) { display: none; }
+        .menu-open { display: block; }
+        .top-bar > .menu-open { padding-right: 0; }
+        .site-foot { grid-template-columns: 1fr 1fr; }
+        .site-foot .credit { grid-column: auto; }
+      }
+    </style>
+
+    <script>
+      // The menu on a phone.
+      const open = document.querySelector<HTMLButtonElement>('.menu-open')!;
+      const menu = document.getElementById('menu')!;
+      const labels = { open: open.textContent, close: open.dataset.close };
+      function setMenu(on: boolean) {
+        menu.hidden = !on;
+        open.setAttribute('aria-expanded', String(on));
+        open.textContent = on ? labels.close : labels.open;
+        document.documentElement.style.overflow = on ? 'hidden' : '';
+        if (on) menu.querySelector('a')?.focus();
+      }
+      open.addEventListener('click', () => setMenu(menu.hidden));
+      addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) { setMenu(false); open.focus(); } });
+      matchMedia('(min-width: 901px)').addEventListener('change', (e) => { if (e.matches) setMenu(false); });
+
+      // The progress through the page, and the corner that names what is on screen.
+      const prog = document.getElementById('prog')!;
+      const hudR = document.getElementById('hudR')!;
+      const marks = [...document.querySelectorAll<HTMLElement>('[data-hud]')];
+      let shown = '';
+      function frame() {
+        const total = document.documentElement.scrollHeight - innerHeight;
+        prog.style.width = ((scrollY / Math.max(1, total)) * 100).toFixed(1) + '%';
+        if (marks.length && !document.body.dataset.chapters) {
+          let cur = marks[0];
+          for (const m of marks) if (m.getBoundingClientRect().top < innerHeight * 0.55) cur = m;
+          const html = cur.dataset.hud!;
+          if (html !== shown) hudR.innerHTML = shown = html;
+        }
+      }
+      addEventListener('scroll', frame, { passive: true });
+      addEventListener('resize', frame);
+      frame();
+
+      // Words that arrive with their screen, once.
+      const io = new IntersectionObserver(
+        (entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }),
+        { threshold: 0.2 },
+      );
+      document.querySelectorAll('.rise').forEach((el) => io.observe(el));
+    </script>
+  </body>
+</html>

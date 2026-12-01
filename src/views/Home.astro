@@ -1,0 +1,400 @@
+---
+// The home page: the story of the stone, in six pinned chapters. The scroll
+// is the clock: the stone, the time it takes, the order that makes colour,
+// the colours (each program is one), the next fire, the mine.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Render from '../components/Render.astro';
+import { langOf } from '../i18n/config';
+import { t, fill } from '../i18n';
+import { GITHUB, PRODUCTS } from '../lib/family';
+import { latestVersions } from '../lib/releases';
+import { sequence } from '../lib/sequences';
+
+const lang = langOf(Astro.url.pathname);
+const text = t(lang);
+const h = text.home;
+const versions = await latestVersions();
+
+// The 120 ticks of the gauge: the lit ones count the layers.
+const ticks = Array.from({ length: 120 }, (_, i) => {
+  const a = (i / 120) * Math.PI * 2 - Math.PI / 2;
+  const long = i % 10 === 0;
+  const r1 = long ? 86 : 90;
+  return {
+    x1: (Math.cos(a) * r1).toFixed(2), y1: (Math.sin(a) * r1).toFixed(2),
+    x2: (Math.cos(a) * 96).toFixed(2), y2: (Math.sin(a) * 96).toFixed(2), w: long ? 0.8 : 0.5,
+  };
+});
+
+// The colours chapter: the stone first, then each program in its colour.
+const phases = [
+  { name: h.colors.name, side: h.colors.side, no: '—', say: h.colors.say, meta: '', go: '', href: '', hud: h.colors.hud },
+  ...PRODUCTS.map((p) => ({
+    name: p.name,
+    side: text.products[p.id].role,
+    no: p.no,
+    say: h.colors[p.id],
+    meta: `<b>${versions[p.id]}</b> · ${p.license} · ${p.platforms}`,
+    go: fill(text.products.seeSite, { name: p.name }),
+    href: p.site,
+    hud: fill(text.products.fireHex, { hex: p.color.toUpperCase() }),
+  })),
+];
+
+const seq = { revele: sequence('revele'), tourne: sequence('tourne'), silice: sequence('silice') };
+const data = {
+  chapters: h.chapters,
+  hud: { open: h.hero.hud, time: h.time.hud, before: h.order.hudBefore, after: h.order.hudAfter, next: h.next.hud, mine: h.mine.hud },
+  order: { before: h.order.before, after: h.order.after },
+  phases,
+  seq,
+};
+---
+
+<BaseLayout
+  title={h.title}
+  description={text.meta.description}
+  page="/"
+  ticks="01 / 06"
+  hud={h.chapters.open}
+  preload="commune"
+>
+  <div id="story" data-texts={JSON.stringify(data)}>
+    <section class="ch hero" data-ch="open">
+      <div class="stage">
+        <div class="stone" id="heroStone">
+          <Render name="commune" alt={h.hero.alt} class="still" eager />
+          {seq.revele && <canvas class="seq" data-seq="revele" width="1600" height="1000" aria-hidden="true"></canvas>}
+        </div>
+        <p class="lead">{h.hero.lead}</p>
+        <h1 class="d stair">
+          {h.hero.lines.map((line, i) => <span class={['a', 'b', 'c'][i]}>{line}</span>)}
+        </h1>
+      </div>
+    </section>
+
+    <section class="ch time" data-ch="time">
+      <div class="stage">
+        <div class="gauge" aria-hidden="true">
+          <svg viewBox="-100 -100 200 200">
+            {ticks.map((k) => <line x1={k.x1} y1={k.y1} x2={k.x2} y2={k.y2} stroke="currentColor" stroke-width={k.w} opacity="0.22" />)}
+          </svg>
+        </div>
+        <div class="num d" id="layer" aria-hidden="true">1</div>
+        <div class="unit mono" aria-hidden="true">{h.time.unit}</div>
+        <div class="side l d" aria-hidden="true">{h.time.side}</div>
+        <div class="side r d" aria-hidden="true">002</div>
+        <p class="say">{h.time.say}</p>
+      </div>
+    </section>
+
+    <section class="ch order" data-ch="order">
+      <div class="stage">
+        <div class="shot" style="background-image:url(/img/silice-0.webp)" role="img" aria-label={h.order.altBefore}></div>
+        <div class="shot b" id="ordered" style="background-image:url(/img/silice-1.webp)" role="img" aria-label={h.order.altAfter}></div>
+        {seq.silice && <canvas class="seq cover" data-seq="silice" width="1600" height="1000" aria-hidden="true"></canvas>}
+        <div class="shade"></div>
+        <p class="mag mono"><Fragment set:html={h.order.mag} /><span id="orderState">{h.order.before}</span></p>
+        <h2 class="d" set:html={h.order.title} />
+        <p class="say">{h.order.say}</p>
+      </div>
+    </section>
+
+    <section class="ch colors" data-ch="colors">
+      <div class="stage">
+        <div class="name d swap" id="cName" aria-hidden="true">{phases[0].name}</div>
+        <div class="stone">
+          <Render name="noble" alt="" class="swap on" />
+          {seq.tourne && <canvas class="seq swap" data-seq="tourne" width="1600" height="1000" aria-hidden="true"></canvas>}
+          {PRODUCTS.map((p) => <Render name={p.render} alt="" class="swap" />)}
+        </div>
+        <div class="side l d swap" id="cSide">{phases[0].side}</div>
+        <div class="side r d swap" id="cNo" aria-hidden="true">{phases[0].no}</div>
+        <div class="foot">
+          <p class="say swap" id="cSay" aria-live="polite">{phases[0].say}</p>
+          <p class="meta mono swap" id="cMeta"></p>
+          <a class="go swap" id="cGo" href="#" hidden></a>
+        </div>
+        <ul class="sr-only">
+          {PRODUCTS.map((p) => <li><a href={p.site}>{p.name}: {text.products[p.id].role}</a></li>)}
+        </ul>
+      </div>
+    </section>
+
+    <section class="ch hero next" data-ch="next">
+      <div class="stage">
+        <div class="stone dim"><Render name="commune" alt="" /></div>
+        <h2 class="d stair">
+          {h.next.lines.map((line, i) => <span class={['a', 'b', 'c'][i]}>{line}</span>)}
+        </h2>
+        <p class="lead">{h.next.lead}</p>
+      </div>
+    </section>
+
+    <section class="ch mine" data-ch="mine">
+      <div class="stage">
+        <h2 class="d stair">
+          {h.mine.lines.map((line, i) => <span class={['a', 'b', 'c m'][i]}>{line}</span>)}
+        </h2>
+        <div class="row">
+          <p class="say">{h.mine.say}</p>
+          <dl class="sheet">
+            {h.mine.facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+          </dl>
+          <a class="key" href={GITHUB}>{h.mine.key}</a>
+        </div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<style is:global>
+  /* Chapters: long sections, a pinned stage, the scroll is the clock. */
+  .ch { position: relative; height: 240vh; }
+  .ch.hero { height: 200vh; }
+  .ch.colors { height: 420vh; }
+  .ch.next { height: 180vh; }
+  .stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+  canvas.seq { display: block; width: 100%; height: auto; }
+  .stone canvas.seq { position: absolute; inset: 0; opacity: 0;
+    -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 62%, transparent 98%); mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 62%, transparent 98%); }
+  .stone img { -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 62%, transparent 98%); mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 62%, transparent 98%); }
+  .stone picture { display: contents; }
+  .stone img { width: 100%; height: auto; display: block; }
+
+  /* 01 · The stone */
+  .hero .stone { position: absolute; left: 50%; top: 47%; width: min(78vw, 1240px); translate: -50% -50%; will-change: transform; }
+  .hero .stone.ready .still { visibility: hidden; }
+  .hero .stone.ready canvas.seq { opacity: 1; }
+  .hero h1, .hero h2 { position: absolute; left: var(--gut); right: var(--gut); bottom: 9vh; font-size: clamp(60px, 10.4vw, 190px); }
+  .hero.next h2 { font-size: clamp(56px, 9vw, 170px); }
+  .hero :is(h1, h2) .b { --at: 2; }
+  /* The last line ends on the right edge of the grid, whatever the length of the words in the language. */
+  .hero :is(h1, h2) .c { color: var(--muted); padding-right: 12px; }
+  .hero :is(h1, h2) .c::before { flex: 1 1 0; }
+  .hero .lead { position: absolute; top: 96px; left: calc(var(--gut) + 12px); width: min(34ch, 40vw); color: var(--muted); font-size: 15px; }
+  .stone.dim { filter: brightness(0.32) contrast(1.1); }
+
+  /* 02 · Time: one figure, counting the layers */
+  .time .gauge { position: absolute; left: 50%; top: 50%; width: min(62vh, 80vw); aspect-ratio: 1; translate: -50% -50%; }
+  .time .gauge svg { width: 100%; height: 100%; overflow: visible; }
+  .time .num { position: absolute; left: 50%; top: 50%; translate: -50% -54%; font-size: clamp(120px, 22vh, 260px); }
+  .time .unit { position: absolute; left: 50%; top: 50%; translate: -50% 11vh; }
+  .time .side { position: absolute; top: 50%; translate: 0 -50%; font-size: clamp(40px, 4.4vw, 76px); }
+  .time .side.l { left: calc(var(--gut) + 12px); }
+  .time .side.r { right: calc(var(--gut) + 12px); color: var(--muted); }
+  .time .say { position: absolute; left: 50%; bottom: 8vh; translate: -50% 0; width: min(46ch, 86vw); text-align: center; color: var(--muted); }
+
+  /* 03 · Order: the inside of the stone, always a dark room */
+  .order .stage { background: #000; color: var(--night-ink); }
+  .order .shot { position: absolute; inset: 0; background-size: cover; background-position: center; }
+  .order .shot.b { opacity: var(--o, 0); }
+  .order canvas.cover { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
+  .order .stage.ready .shot { visibility: hidden; }
+  .order .stage.ready canvas.cover { opacity: 1; }
+  .order .shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,0.75), rgba(0,0,0,0.1) 55%); }
+  .order h2 { position: absolute; left: calc(var(--gut) + 12px); bottom: 12vh; font-size: clamp(56px, 8vw, 150px); max-width: 9ch; }
+  .order h2 span { color: rgba(243,242,239,0.55); }
+  .order .say { position: absolute; left: calc(var(--gut) + (100% - 2 * var(--gut)) / 6 * 4 + 12px); bottom: 12vh; width: min(30ch, 28vw); color: var(--night-muted); }
+  .order .mag { position: absolute; top: 96px; left: calc(var(--gut) + 12px); color: var(--night-faint); }
+  .order .mag b { color: var(--night-ink); }
+
+  /* 04 · The colours: the stone turns, each program is one of its flashes */
+  .colors .stone { position: absolute; left: 50%; top: 50%; width: min(64vw, 1000px); translate: -50% -50%; z-index: 2; }
+  .colors .stone :is(img, canvas) { position: absolute; inset: 0; opacity: 0; }
+  .colors .stone picture:first-child img { position: relative; }
+  .colors .stone .on { opacity: 1; }
+  .colors .name { position: absolute; left: 50%; top: 50%; translate: -50% -56%; z-index: 1; font-size: clamp(120px, 24vw, 420px); white-space: nowrap; color: var(--ink); opacity: 0.1; }
+  .colors .side { position: absolute; top: 50%; translate: 0 -50%; font-size: clamp(32px, 3.4vw, 60px); z-index: 3; }
+  .colors .side.l { left: calc(var(--gut) + 12px); }
+  .colors .side.r { right: calc(var(--gut) + 12px); color: var(--muted); }
+  .colors .foot { position: absolute; left: var(--gut); right: var(--gut); bottom: 8vh; display: grid; grid-template-columns: repeat(var(--cols), 1fr); z-index: 3; align-items: end; }
+  .colors .foot > * { padding-inline: 12px; }
+  .colors .foot .say { grid-column: 1 / span 2; color: var(--muted); }
+  .colors .foot .meta { grid-column: 4 / span 2; }
+  .colors .foot .go { grid-column: 6; font-size: 14px; border-bottom: 1px solid var(--line-strong); justify-self: start; padding: 0 0 2px; margin-left: 12px; }
+  .colors .foot .go:hover { border-color: var(--ink); }
+  .swap { transition: opacity 400ms ease; }
+
+  /* 06 · The mine: the promise, set in type */
+  .ch.mine { height: auto; }
+  .mine .stage { position: relative; height: auto; overflow: visible; padding: 22vh 0 18vh; }
+  .mine h2 { font-size: clamp(48px, 7.6vw, 140px); padding-inline: var(--gut); }
+  .mine h2 .b { --at: 1; }
+  .mine h2 .c { --at: 3; }
+  .mine h2 .m { color: var(--muted); }
+  .mine .row { margin: 7vh var(--gut) 0; display: grid; grid-template-columns: repeat(var(--cols), 1fr); align-items: start; }
+  .mine .row > * { padding-inline: 12px; }
+  .mine .row .say { grid-column: 1 / span 2; color: var(--muted); }
+  .mine .row dl { grid-column: 3 / span 2; }
+  .mine .row .key { grid-column: 6; justify-self: start; margin-left: 12px; }
+
+  @media (max-width: 900px) {
+    .hero .stone { width: 120vw; top: 40%; }
+    .hero h1, .hero.next h2 { font-size: clamp(48px, 15vw, 96px); }
+    .hero .lead { width: auto; right: calc(var(--gut) + 12px); }
+    .time .side { display: none; }
+    .order .say { left: calc(var(--gut) + 12px); bottom: auto; top: 140px; width: auto; right: calc(var(--gut) + 12px); }
+    .order h2 { font-size: clamp(48px, 15vw, 96px); }
+    .colors .stone { width: 100vw; }
+    .colors .side { top: 22%; font-size: 26px; }
+    .colors .foot { grid-template-columns: 1fr; gap: 12px; }
+    .colors .foot > * { grid-column: 1 !important; }
+    .mine h2 { font-size: clamp(40px, 11vw, 80px); }
+    .mine .row { grid-template-columns: 1fr; gap: 24px; }
+    .mine .row > * { grid-column: 1 !important; }
+    .mine .row .key { margin-left: 12px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .swap { transition: none; }
+    .hero .stone { will-change: auto; }
+  }
+</style>
+
+<script>
+  // The story: each chapter reads how far it has been scrolled (0 to 1) and
+  // sets its stage. Nothing moves on its own: the scroll is the clock.
+  interface Phase { name: string; side: string; no: string; say: string; meta: string; go: string; href: string; hud: string }
+  interface Seq { dark: string; light: string | null; count: number }
+  const root = document.getElementById('story')!;
+  const data = JSON.parse(root.dataset.texts!) as {
+    chapters: Record<string, string>;
+    hud: Record<string, string>;
+    order: { before: string; after: string };
+    phases: Phase[];
+    seq: Record<string, Seq | null>;
+  };
+  document.body.dataset.chapters = '1';
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const light = matchMedia('(prefers-color-scheme: light)').matches;
+  const $ = (id: string) => document.getElementById(id)!;
+
+  const sections = [...root.querySelectorAll<HTMLElement>('.ch')];
+  const byId = Object.fromEntries(sections.map((s) => [s.dataset.ch!, s]));
+  const progress = (s: HTMLElement) => Math.min(1, Math.max(0, (scrollY - s.offsetTop) / Math.max(1, s.offsetHeight - innerHeight)));
+  const ticks = [...root.querySelectorAll<SVGLineElement>('.gauge line')];
+
+  // An image sequence drawn on a canvas, frame by frame, loaded when its chapter comes near.
+  function player(canvas: HTMLCanvasElement, seq: Seq, cover: boolean) {
+    const base = light && seq.light ? seq.light : seq.dark;
+    const frames: (HTMLImageElement | null)[] = Array(seq.count).fill(null);
+    const ctx = canvas.getContext('2d')!;
+    let wanted = 0;
+    let drawn = -1;
+    const load = () => {
+      for (let i = 0; i < seq.count; i++) {
+        const img = new Image();
+        img.decoding = 'async';
+        img.onload = () => {
+          frames[i] = img;
+          if (i === 0) canvas.closest('.stone, .stage')!.classList.add('ready');
+          if (i === wanted) draw(wanted, true);
+        };
+        img.src = `${base}/${String(i + 1).padStart(4, '0')}.webp`;
+      }
+    };
+    new IntersectionObserver((entries, io) => {
+      if (entries.some((e) => e.isIntersecting)) { load(); io.disconnect(); }
+    }, { rootMargin: '100% 0px' }).observe(canvas.closest('.ch')!);
+    function draw(i: number, force = false) {
+      wanted = i;
+      if (i === drawn && !force) return;
+      // The nearest frame already loaded, so the stone never goes blank.
+      let k = i;
+      for (let d = 0; d < seq.count && !frames[k]; d++) k = frames[i - d] ? i - d : frames[i + d] ? i + d : k;
+      const img = frames[k];
+      if (!img) return;
+      if (cover) {
+        const w = (canvas.width = canvas.clientWidth * devicePixelRatio);
+        const h = (canvas.height = canvas.clientHeight * devicePixelRatio);
+        const s = Math.max(w / img.width, h / img.height);
+        ctx.drawImage(img, (w - img.width * s) / 2, (h - img.height * s) / 2, img.width * s, img.height * s);
+      } else {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      }
+      drawn = k;
+    }
+    return (t: number) => draw(Math.round(Math.min(1, Math.max(0, t)) * (seq.count - 1)));
+  }
+  const players: Record<string, (t: number) => void> = {};
+  root.querySelectorAll<HTMLCanvasElement>('canvas[data-seq]').forEach((c) => {
+    const s = data.seq[c.dataset.seq!];
+    if (s) players[c.dataset.seq!] = player(c, s, c.classList.contains('cover'));
+  });
+
+  // The colours chapter: one phase at a time.
+  const stoneLayers = [...root.querySelectorAll<HTMLElement>('.colors .stone > picture > img, .colors .stone > canvas')];
+  const turning = root.querySelector<HTMLCanvasElement>('canvas[data-seq="tourne"]');
+  let phase = -1;
+  function showPhase(k: number) {
+    if (k === phase) return;
+    phase = k;
+    // Layers: the still of the stone, its turning sequence (if any), then one still per program.
+    const target = k === 0 ? (turning && turning.parentElement!.classList.contains('ready') ? turning : stoneLayers[0]) : stoneLayers[stoneLayers.length - (data.phases.length - k)];
+    stoneLayers.forEach((el) => el.classList.toggle('on', el === target));
+    const p = data.phases[k];
+    $('cName').textContent = p.name;
+    $('cSide').textContent = p.side;
+    $('cNo').textContent = p.no;
+    $('cSay').textContent = p.say;
+    $('cMeta').innerHTML = p.meta;
+    const go = $('cGo') as HTMLAnchorElement;
+    go.textContent = p.go;
+    go.hidden = !p.go;
+    if (p.href) go.href = p.href;
+  }
+  if (turning) turning.parentElement!.classList.add('has-seq');
+
+  let last = '';
+  function frame() {
+    let cur = sections[0];
+    for (const s of sections) if (scrollY >= s.offsetTop - innerHeight * 0.5) cur = s;
+    const ch = cur.dataset.ch!;
+
+    // 01: the camera pulls back a little as the title rises; the stone lights up.
+    const p0 = progress(byId.open);
+    if (!reduce) $('heroStone').style.transform = `scale(${(1 - p0 * 0.12).toFixed(3)}) translateY(${(-p0 * 4).toFixed(1)}vh)`;
+    players.revele?.(p0);
+
+    // 02: the figure counts the layers, the gauge fills.
+    const p1 = progress(byId.time);
+    const n = Math.max(1, Math.round(Math.min(1, p1 / 0.85) * 34));
+    $('layer').textContent = String(n);
+    const lit = Math.round((n / 34) * 120);
+    ticks.forEach((t, i) => t.setAttribute('opacity', i < lit ? '0.9' : '0.22'));
+
+    // 03: disorder gives way to order.
+    const p2 = progress(byId.order);
+    const o = Math.min(1, Math.max(0, (p2 - 0.2) / 0.55));
+    $('ordered').style.setProperty('--o', o.toFixed(3));
+    players.silice?.(o);
+    $('orderState').textContent = o > 0.85 ? data.order.after : data.order.before;
+
+    // 04: the stone turns from one flash to the next.
+    const p3 = progress(byId.colors);
+    const k = p3 < 0.3 ? 0 : p3 < 0.66 ? 1 : 2;
+    showPhase(k);
+    if (k === 0) players.tourne?.(p3 / 0.3);
+    if (turning && k === 0 && turning.parentElement!.classList.contains('ready') && !turning.classList.contains('on')) { phase = -1; showPhase(0); }
+
+    const right: Record<string, string> = {
+      open: data.hud.open,
+      time: data.hud.time.replace('{n}', String(n)),
+      order: o > 0.85 ? data.hud.after : data.hud.before,
+      colors: data.phases[k].hud,
+      next: data.hud.next,
+      mine: data.hud.mine,
+    };
+    const state = ch + right[ch];
+    if (state !== last) {
+      last = state;
+      $('tickLabel').textContent = `${String(sections.indexOf(cur) + 1).padStart(2, '0')} / ${String(sections.length).padStart(2, '0')}`;
+      $('hudL').innerHTML = `<b>${data.chapters[ch]}</b>`;
+      $('hudR').innerHTML = right[ch];
+    }
+  }
+  addEventListener('scroll', () => requestAnimationFrame(frame), { passive: true });
+  addEventListener('resize', frame);
+  frame();
+</script>

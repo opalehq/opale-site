@@ -1,0 +1,13 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/",
+      "has": [{ "type": "header", "key": "accept-language", "value": "^fr.*$" }],
+      "missing": [{ "type": "header", "key": "referer", "value": "^https://opalehq\\.dev(/.*)?$" }],
+      "destination": "/fr",
+      "permanent": false
+    }
+  ]
+}

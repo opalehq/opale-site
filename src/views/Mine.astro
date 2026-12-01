@@ -1,0 +1,222 @@
+---
+// The mine: where a contribution really changes something, and what to
+// know before touching it. Every fact here comes from the repositories.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { langOf } from '../i18n/config';
+import { t, fill } from '../i18n';
+import { ORG } from '../lib/family';
+
+const lang = langOf(Astro.url.pathname);
+const text = t(lang);
+const m = text.mine;
+const [carrier, domains, match, slots] = m.plugin.comments;
+
+const repos = [
+  { repo: `${ORG}/S.O.K`, stack: 'Python, Svelte', license: 'MIT', cmd: '<b>uv sync --extra dev</b> &amp;&amp; uv run sok' },
+  { repo: `${ORG}/fret`, stack: 'Go, SvelteKit', license: 'AGPL-3.0', cmd: '<b>make dev-api</b> · make dev-web' },
+  { repo: `${ORG}/site`, stack: 'Astro', license: m.repos.site, cmd: '<b>pnpm install</b> &amp;&amp; pnpm dev' },
+  { repo: `${ORG}/fret-site`, stack: 'Astro', license: m.repos.site, cmd: '<b>pnpm install</b> &amp;&amp; pnpm dev' },
+];
+const scopes = {
+  sok: ['video', 'music', 'books', 'games', 'ui', 'core', 'apis', 'file-ops', 'i18n', '…'],
+  fret: ['ui', 'api', 'queue', 'transfer', 'carriers', 'plugin', 'collect', 'unpack', 'warehouse', '…'],
+};
+const terms = ['Package', 'File', 'Hoster', 'Debrid'];
+const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+---
+
+<BaseLayout title={m.title} description={m.description} page="/mine" ticks={text.chrome.mine} hud={text.chrome.mine}>
+  <section class="m-top" data-hud={m.top.hud}>
+    <div class="row6">
+      <h1 class="d" set:html={m.top.title} />
+      <p class="lead">{m.top.lead}</p>
+    </div>
+  </section>
+
+  <section class="plug" data-hud={m.plugin.hud}>
+    <div class="row6">
+      <div class="txt rise">
+        <p class="mono">{m.plugin.tag}</p>
+        <h2 class="d" set:html={m.plugin.title} />
+        <p class="muted">{m.plugin.text}</p>
+        <a class="link" href="https://sokteam.github.io/fret/contribute/plugins">{m.plugin.link}</a>
+      </div>
+      <figure class="code rise">
+        <figcaption class="bar mono"><span>internal/plugin/plugin.go</span><span>Go</span></figcaption>
+        <pre><i>// {carrier}</i>
+<b>type</b> Hoster <b>interface</b> {'{'}
+    Name() string          <i>// "1fichier"</i>
+    Domains() []string     <i>// {domains}</i>
+    Match(u *url.URL) bool <i>// {match}</i>
+    FreeSlots() int        <i>// {slots}</i>
+    <b>Check</b>(ctx, link) (FileInfo, error)
+    <b>Resolve</b>(ctx, link, password, acc) (Delivery, error)
+    AccountInfo(ctx, acc) (AccountStatus, error)
+{'}'}</pre>
+      </figure>
+      <ol class="steps rise">
+        {m.plugin.steps.map(([title, body], i) => <li><span class="mono">{i + 1}</span><b>{title}</b><span set:html={esc(body)} /></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <section class="lex" data-hud={m.words.hud}>
+    <div class="row6">
+      <h2 class="d rise" set:html={m.words.title} />
+      <p class="say rise">{m.words.say}</p>
+      <div class="pairs rise" role="table" aria-label={m.words.title.replace(/<[^>]+>/g, '')}>
+        <div class="pair h" role="row"><span class="mono" role="columnheader">{m.words.code}</span><span class="mono" role="columnheader">{m.words.screen}</span></div>
+        {terms.map((term, i) => <div class="pair" role="row"><code role="cell">{term}</code><b role="cell">{m.words.pairs[i]}</b></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="lang" data-hud={m.languages.hud}>
+    <div class="row6">
+      <div class="txt rise">
+        <p class="mono">{m.languages.tag}</p>
+        <h2 class="d" set:html={m.languages.title} />
+        <p class="muted" set:html={m.languages.text} />
+      </div>
+      <div class="files rise">
+        <div class="f"><b>src/sok/resources/i18n/</b><em>S.O.K</em></div>
+        <div class="f"><span>en · fr · de · es · it · pl · pt-PT · ru</span><em>8</em></div>
+        <div class="f"><b>web/src/lib/i18n/</b><em>Fret</em></div>
+        <div class="f"><span>{m.languages.reference}</span><em>TypeScript</em></div>
+        <div class="run"><i>$</i> python tools/verify_i18n.py</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ci" data-hud={m.ci.hud}>
+    <div class="row6">
+      <h2 class="d" set:html={m.ci.title} />
+      <div class="col">
+        <p class="mono"><b>S.O.K</b> · Python 3.13</p>
+        <ul>{m.ci.sok.map(([tool, what]) => <li>{tool}<span>{what}</span></li>)}</ul>
+        <div class="scopes">{scopes.sok.map((s) => <code>{s}</code>)}</div>
+      </div>
+      <div class="col">
+        <p class="mono"><b>Fret</b> · Go · SvelteKit</p>
+        <ul>{m.ci.fret.map(([tool, what]) => <li>{tool}<span>{what}</span></li>)}</ul>
+        <div class="scopes">{scopes.fret.map((s) => <code>{s}</code>)}</div>
+      </div>
+      <p class="col say">{m.ci.text}</p>
+      <p class="col fine">{m.ci.fine}</p>
+    </div>
+  </section>
+
+  <section class="repos" data-hud={fill(m.repos.hud, { org: ORG })}>
+    <div class="row6">
+      <h2 class="d rise" set:html={m.repos.title} />
+      <div class="term rise">
+        {repos.map((r) => (
+          <div class="ln">
+            <a class="r" href={`https://github.com/${r.repo}`}>{r.repo}</a><span class="s">{r.stack}</span><span class="l mono">{r.license}</span>
+            <code set:html={r.cmd} />
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style is:global>
+  .m-top { padding: 128px 0 9vh; }
+  .m-top .row6 { align-items: end; }
+  .m-top h1 { grid-column: 1 / span 4; font-size: clamp(60px, 10vw, 184px); }
+  .m-top h1 span { color: var(--muted); display: block; padding-left: calc(100% / 4 * 1); }
+  .m-top .lead { grid-column: 5 / span 2; color: var(--muted); padding-bottom: 14px; }
+
+  /* 01 · A Fret plugin, shown as the interface it fills. */
+  .plug { padding: 10vh 0 14vh; border-top: 1px solid var(--line-strong); }
+  .plug .row6 { align-items: start; row-gap: 40px; }
+  .plug .txt { grid-column: 1 / span 2; display: grid; gap: 22px; position: sticky; top: 96px; justify-items: start; }
+  .plug h2 { font-size: clamp(48px, 5.6vw, 104px); }
+  .plug h2 span { color: var(--muted); }
+  .plug .code { grid-column: 3 / span 4; margin: 0; border: 1px solid var(--line-strong); border-radius: 14px; overflow: hidden; }
+  .plug .code .bar { display: flex; justify-content: space-between; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+  .plug pre { margin: 0; padding: 22px 20px 26px; font: 400 13px/1.75 var(--mono); color: var(--muted); overflow-x: auto; }
+  .plug pre b { color: var(--ink); font-weight: 400; }
+  .plug pre i { color: var(--faint); font-style: normal; }
+  .plug .steps { grid-column: 3 / span 4; list-style: none; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); align-items: start; }
+  .plug .steps li { padding: 16px 12px 0 0; display: grid; gap: 6px; align-content: start; }
+  .plug .steps li + li { padding-left: 16px; border-left: 1px solid var(--line); }
+  .plug .steps b { font: 400 20px/1.2 var(--ui); letter-spacing: -0.02em; }
+  .plug .steps li > span:last-child { color: var(--muted); font-size: 14px; overflow-wrap: anywhere; }
+
+  /* 02 · Two vocabularies: the code speaks plainly, the screen speaks logistics. */
+  .lex { padding: 12vh 0; }
+  .lex .row6 { align-items: end; row-gap: 6vh; }
+  .lex h2 { grid-column: 1 / span 4; font-size: clamp(44px, 5.4vw, 98px); }
+  .lex h2 span { color: var(--muted); }
+  .lex .say { grid-column: 5 / span 2; color: var(--muted); }
+  .pairs { grid-column: 1 / -1; padding-inline: 0 !important; border-top: 1px solid var(--line-strong); }
+  .pair { display: grid; grid-template-columns: repeat(var(--cols), 1fr); border-top: 1px solid var(--line); padding: 14px 0; align-items: baseline; }
+  .pair.h { border-top: 0; padding: 12px 0; }
+  .pair > :first-child { grid-column: 1 / span 2; padding-inline: 12px; }
+  .pair > :last-child { grid-column: 3 / span 4; padding-inline: 12px; }
+  .pair code { color: var(--muted); }
+  .pair b { font: 400 clamp(28px, 3vw, 52px)/1 var(--ui); letter-spacing: -0.04em; }
+
+  /* 03 · Eight languages, one check. */
+  .lang { padding: 12vh 0; }
+  .lang .row6 { align-items: start; }
+  .lang .txt { grid-column: 1 / span 3; display: grid; gap: 22px; }
+  .lang h2 { font-size: clamp(44px, 5.4vw, 98px); }
+  .lang h2 span { color: var(--muted); }
+  .files { grid-column: 4 / span 3; font: 400 13px/1.3 var(--mono); border-top: 1px solid var(--line-strong); }
+  .files .f { display: grid; grid-template-columns: 1fr auto; gap: 12px; padding: 13px 0; border-bottom: 1px solid var(--line); color: var(--muted); }
+  .files .f b { color: var(--ink); font-weight: 400; overflow-wrap: anywhere; }
+  .files .f em { font-style: normal; color: var(--faint); }
+  .files .run { padding: 14px 0; color: var(--ink); }
+  .files .run i { color: var(--faint); font-style: normal; }
+
+  /* 04 · What the CI checks, before anything gets in: a dark room in both themes. */
+  .ci { margin: 6vh var(--gut) 10vh; padding: 9vh 0 8vh; border-radius: 18px; background: #000; color: var(--night-ink); box-shadow: 0 0 0 1px var(--line-strong); }
+  .ci .row6 { margin: 0 24px; row-gap: 6vh; }
+  .ci h2 { grid-column: 1 / span 4; font-size: clamp(44px, 5.4vw, 98px); }
+  .ci h2 span { color: rgba(243,242,239,0.55); }
+  .ci .col { grid-column: span 3; display: grid; gap: 14px; align-content: start; }
+  .ci .col:nth-of-type(1) { grid-column: 1 / span 3; }
+  .ci .col .mono { color: var(--night-faint); }
+  .ci .col .mono b { color: var(--night-ink); }
+  .ci ul { margin: 0; padding: 0; list-style: none; border-top: 1px solid rgba(255,255,255,0.14); }
+  .ci li { display: grid; grid-template-columns: 1fr auto; gap: 12px; padding: 11px 0; border-bottom: 1px solid rgba(255,255,255,0.08); font: 400 13px/1.4 var(--mono); }
+  .ci li span { color: var(--night-faint); font-family: var(--ui); font-size: 14px; }
+  .ci .say { color: var(--night-muted); }
+  .ci .fine { color: var(--night-faint); }
+  .scopes { display: flex; flex-wrap: wrap; gap: 6px; }
+  .scopes code { font-size: 12px; padding: 3px 8px; border: 1px solid rgba(255,255,255,0.16); border-radius: 6px; color: rgba(243,242,239,0.8); }
+
+  /* The repositories, with what you need to start. */
+  .repos { padding: 10vh 0 18vh; }
+  .repos .row6 { align-items: start; }
+  .repos h2 { grid-column: 1 / span 2; font-size: clamp(40px, 4.4vw, 78px); }
+  .repos h2 span { color: var(--muted); }
+  .term { grid-column: 3 / span 4; border-top: 1px solid var(--line-strong); }
+  .term .ln { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0 12px; padding: 18px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+  .term .ln .r { grid-column: 1 / span 2; font: 400 14px/1.5 var(--mono); }
+  .term .ln .r:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .term .ln .s { color: var(--muted); font-size: 14px; }
+  .term .ln .l { text-align: right; }
+  .term .ln code { grid-column: 1 / -1; margin-top: 8px; color: var(--muted); }
+  .term .ln code b { color: var(--ink); font-weight: 400; }
+
+  @media (max-width: 900px) {
+    .m-top h1, .m-top .lead, .plug .txt, .plug .code, .plug .steps, .lex h2, .lex .say, .lang .txt, .files, .ci h2, .ci .col, .ci .col:nth-of-type(1), .repos h2, .term { grid-column: 1 / -1; }
+    .m-top h1 { font-size: clamp(48px, 14vw, 96px); }
+    .m-top h1 span { padding-left: 0; }
+    .m-top .lead { margin-top: 22px; }
+    .plug .txt { position: static; }
+    .plug .steps { grid-template-columns: 1fr; padding-inline: 12px; }
+    .plug .steps li + li { padding-left: 0; border-left: 0; }
+    .pair > :first-child, .pair > :last-child { grid-column: 1 / -1; }
+    .pair.h > :last-child { display: none; }
+    .pair b { margin-top: 4px; }
+    .files, .term { margin-top: 28px; }
+    .ci .row6 { margin: 0 8px; }
+    .term .ln { grid-template-columns: 1fr auto; }
+    .term .ln .r { grid-column: 1 / -1; }
+  }
+</style>

@@ -1,0 +1,102 @@
+---
+// About: who makes Opale, why the name, how to write.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Render from '../components/Render.astro';
+import { langOf } from '../i18n/config';
+import { t, fill } from '../i18n';
+import { AUTHOR_SITE, CONTACT, GITHUB, host } from '../lib/family';
+
+const lang = langOf(Astro.url.pathname);
+const text = t(lang);
+const a = text.about;
+const values = {
+  email: `<a href="mailto:${CONTACT}">${CONTACT}</a>`,
+  site: `<a href="${AUTHOR_SITE}">${host(AUTHOR_SITE)}</a>`,
+};
+const rowLinks = [`${GITHUB}`, `${GITHUB}`, null, null];
+---
+
+<BaseLayout title={a.title} description={a.description} page="/about" ticks={text.chrome.about} hud={text.chrome.about}>
+  <section class="wall" data-hud={a.hudWall}>
+    <h1 class="d"><span class="a">{a.lines[0]}</span><span class="b">{a.lines[1]}</span><span class="c">{a.lines[2]}</span></h1>
+  </section>
+
+  <section class="story" data-hud={a.hudStory}>
+    <div class="row6">
+      <div class="para rise"><i>01</i><p>{a.story[0][0]} <span>{a.story[0][1]}</span></p></div>
+      <p class="note fine rise">{a.notes[0]}</p>
+      <div class="para rise"><i>02</i><p>{a.story[1][0]} <span>{a.story[1][1]}</span></p></div>
+      <div class="para rise"><i>03</i><p>{a.story[2][0]} <span>{a.story[2][1]}</span></p></div>
+      <p class="note fine rise">{a.notes[1]}</p>
+    </div>
+  </section>
+
+  <section class="name" data-hud={a.name.hud}>
+    <div class="row6">
+      <div class="pic"><Render name="noble" alt={a.name.alt} /></div>
+      <div class="def rise">
+        <p class="pr">{a.name.pronunciation}</p>
+        <h2 class="d">{a.name.title}</h2>
+        <p class="big" set:html={a.name.text} />
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" data-hud={a.contact.hud}>
+    <div class="row6">
+      <h2 class="d rise" set:html={a.contact.title} />
+      <div class="ways rise">
+        <dl class="sheet">
+          {a.contact.rows.map(([what, how], i) => (
+            <div><dt>{what}</dt><dd>{rowLinks[i] ? <a href={rowLinks[i]}>{how}</a> : <Fragment set:html={fill(how, values)} />}</dd></div>
+          ))}
+        </dl>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style is:global>
+  /* Pure type, like a statement on a wall. */
+  .wall { min-height: 100vh; display: grid; align-content: center; padding: 120px 0 10vh; }
+  .wall h1 { font-size: clamp(60px, 10.2vw, 186px); }
+  .wall h1 span { display: block; white-space: nowrap; }
+  .wall h1 .a { padding-left: calc(var(--gut) + 12px); }
+  .wall h1 .b { padding-left: calc(var(--gut) + (100% - 2 * var(--gut)) / 6 * 2 + 12px); color: var(--muted); }
+  .wall h1 .c { padding-left: calc(var(--gut) + (100% - 2 * var(--gut)) / 6 * 1 + 12px); }
+
+  /* The story, in short numbered paragraphs, one column of text and a margin of facts. */
+  .story { padding: 12vh 0; }
+  .story .row6 { row-gap: 7vh; align-items: start; }
+  .para { grid-column: 2 / span 3; display: grid; grid-template-columns: 56px 1fr; }
+  .para i { font: 400 11px/2.3 var(--mono); color: var(--faint); font-style: normal; }
+  .para p { font-size: clamp(20px, 1.7vw, 28px); line-height: 1.38; letter-spacing: -0.015em; }
+  .para p span { color: var(--muted); }
+  .note { grid-column: 5 / span 2; padding-top: 10px; }
+
+  /* The name: the stone, small, with its definition. */
+  .name { padding: 10vh 0 14vh; }
+  .name .row6 { align-items: center; }
+  .name .pic { grid-column: 1 / span 2; }
+  .name .def { grid-column: 3 / span 4; display: grid; gap: 18px; }
+  .name .def h2 { font-size: clamp(56px, 7vw, 130px); }
+  .name .def .pr { font: 400 13px/1.4 var(--mono); color: var(--faint); }
+  .name .def p.big { font-size: clamp(20px, 1.7vw, 28px); line-height: 1.38; max-width: 34ch; }
+  .name .def p.big span { color: var(--muted); }
+
+  .contact { padding: 0 0 18vh; }
+  .contact .row6 { border-top: 1px solid var(--line-strong); padding-top: 26px; row-gap: 24px; }
+  .contact h2 { grid-column: 1 / span 3; font-size: clamp(40px, 4.4vw, 78px); }
+  .contact h2 span { color: var(--muted); }
+  .contact .ways { grid-column: 4 / span 3; display: grid; gap: 14px; }
+
+  @media (max-width: 900px) {
+    .wall h1 .b, .wall h1 .c { padding-left: calc(var(--gut) + 12px); }
+    .wall h1 { font-size: 13vw; }
+    .para, .note, .name .pic, .name .def, .contact h2, .contact .ways { grid-column: 1 / -1; }
+    .para { grid-template-columns: 36px 1fr; }
+    .contact dl.sheet div { flex-wrap: wrap; }
+    .contact dl.sheet div::after { display: none; }
+    .contact dl.sheet dd { text-align: left; width: 100%; }
+  }
+</style>

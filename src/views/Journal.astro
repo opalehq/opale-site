@@ -1,0 +1,202 @@
+---
+// The journal: every release of the family, read from GitHub at build time.
+// The year as a ruler, the latest release in front, then every release as
+// layers, newest on top.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Render from '../components/Render.astro';
+import { LOCALES, langOf, localize } from '../i18n/config';
+import { t, fill } from '../i18n';
+import { PRODUCTS, product } from '../lib/family';
+import { getReleases, noteKey, type Release } from '../lib/releases';
+
+const lang = langOf(Astro.url.pathname);
+const text = t(lang);
+const j = text.journal;
+const releases = await getReleases();
+const latest = releases[0];
+
+const day = (iso: string) => new Date(`${iso}T12:00:00Z`);
+const date = new Intl.DateTimeFormat(LOCALES[lang], { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+const month = new Intl.DateTimeFormat(LOCALES[lang], { month: 'long', timeZone: 'UTC' });
+const monthShort = new Intl.DateTimeFormat(LOCALES[lang], { month: 'short', timeZone: 'UTC' });
+
+// The year of the ruler: the year of the latest release.
+const year = Number(latest.date.slice(0, 4));
+const ofYear = releases.filter((r) => r.date.startsWith(String(year)));
+const count = ofYear.length;
+const countWord = j.numbers[count] ?? String(count);
+const title = count === 1 ? j.countOne : fill(j.countMany, { count: countWord });
+const since = fill(j.since, { month: month.format(day(ofYear[ofYear.length - 1].date)) });
+
+const start = Date.UTC(year, 0, 1);
+const span = Date.UTC(year + 1, 0, 1) - start;
+const at = (iso: string) => ((day(iso).getTime() - start) / span) * 100;
+const months = Array.from({ length: 12 }, (_, i) => ({
+  left: ((Date.UTC(year, i, 1) - start) / span) * 100,
+  label: monthShort.format(new Date(Date.UTC(year, i, 15))).replace('.', ''),
+}));
+// Releases close in time stack up, so their versions stay readable.
+const placed: number[] = [];
+const marks = ofYear.slice().reverse().map((r) => {
+  const x = at(r.date);
+  const near = placed.filter((p) => Math.abs(p - x) < 2.6).length;
+  placed.push(x);
+  return { r, x, h: 34 + near * 26 + (r.kind === 'major' ? 12 : 0) };
+});
+const today = new Date();
+const todayX = today.getUTCFullYear() === year ? ((today.getTime() - start) / span) * 100 : null;
+
+const note = (r: Release) => j.notes[noteKey(r)] ?? r.headline ?? '';
+const featured = j.featured[noteKey(latest)];
+const latestProduct = product(latest.product);
+const short = latest.version.replace(/\.0$/, '');
+const feedPath = localize('/journal.xml', lang);
+const feedUrl = new URL(feedPath, Astro.site).host + feedPath;
+const counts = Object.fromEntries(PRODUCTS.map((p) => [p.id, releases.filter((r) => r.product === p.id).length]));
+---
+
+<BaseLayout title={j.title} description={j.description} page="/journal" ticks={String(year)} hud={text.chrome.journal}>
+  <section class="j-top" data-hud={fill(j.hudTop, { year, count })}>
+    <div class="row6">
+      <h1 class="d">{title} <span>{since}</span></h1>
+      <p class="lead">{j.lead}</p>
+    </div>
+    <div class="ruler" role="img" aria-label={fill(j.ruler, { year })}>
+      {months.map((m) => <span class="m" style={`left:${m.left.toFixed(2)}%`}><span>{m.label}</span></span>)}
+      {marks.map(({ r, x, h }) => (
+        <span class="r" style={`left:${x.toFixed(2)}%;color:${product(r.product).color}`}><em>{r.version}</em><b></b><i style={`height:${h}px`}></i></span>
+      ))}
+      {todayX !== null && <span class="now" style={`left:${todayX.toFixed(2)}%`}>{j.today}</span>}
+    </div>
+  </section>
+
+  <section class="latest" data-hud={fill(j.latest.hud, { date: date.format(day(latest.date)) })}>
+    <div class="row6">
+      <div class="pic"><Render name={latestProduct.render} alt={text.products[latest.product].alt} /></div>
+      <div class="txt rise">
+        <p class="mono"><span class="dot" style={`--c:${latestProduct.color}`}></span>{fill(j.latest.tag, { date: date.format(day(latest.date)) })}</p>
+        {featured ? (
+          <>
+            <h2 class="d" set:html={featured.title} />
+            <p class="muted">{featured.lead}</p>
+            <ul>{featured.points.map((point) => <li set:html={point} />)}</ul>
+          </>
+        ) : (
+          <>
+            <h2 class="d">{latestProduct.name} {short}.</h2>
+            <p class="muted" set:html={note(latest)} />
+          </>
+        )}
+        <div class="acts">
+          <a class="key" href={latest.url}>{j.latest.notes}</a>
+          <a class="link" href={latestProduct.site}>{fill(j.latest.site, { name: latestProduct.name })}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="layers" data-hud={j.all.hud}>
+    <h2 class="d rise" set:html={j.all.title} />
+    <div class="filters" role="group" aria-label={j.all.filter}>
+      <button type="button" aria-pressed="true" data-f="all">{j.all.every}<sup>{releases.length}</sup></button>
+      {PRODUCTS.map((p) => <button type="button" aria-pressed="false" data-f={p.id}>{p.name}<sup>{counts[p.id]}</sup></button>)}
+    </div>
+    <div class="list">
+      {releases.map((r) => (
+        <article class={`rel ${r.kind}`} data-p={r.product}>
+          <time class="when" datetime={r.date}>{date.format(day(r.date))}</time>
+          <span class="who"><span class="dot" style={`--c:${product(r.product).color}`}></span>{product(r.product).name}</span>
+          <h3 class="v">{r.version}</h3>
+          <p class="what" set:html={note(r)} />
+          <span class="kind"><span class="mono">{j.kinds[r.kind]}</span><a class="link" href={r.url} aria-label={`${j.all.notes}, ${product(r.product).name} ${r.version}`}>{j.all.notes}</a></span>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="feed" data-hud={j.feed.hud}>
+    <div class="row6">
+      <p>{j.feed.text}</p>
+      <div class="code"><span class="mono">{j.feed.label}</span><a class="link" href={feedPath}><code>{feedUrl}</code></a></div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style is:global>
+  /* Opening: the count, then the year as a ruler, each release a mark on it. */
+  .j-top { padding: 128px 0 0; }
+  .j-top .row6 { align-items: end; }
+  .j-top h1 { grid-column: 1 / span 4; font-size: clamp(60px, 9.6vw, 176px); }
+  .j-top h1 span { color: var(--muted); display: block; }
+  .j-top .lead { grid-column: 5 / span 2; color: var(--muted); padding-bottom: 12px; }
+
+  .ruler { position: relative; margin: 11vh var(--gut) 0; height: 118px; border-bottom: 1px solid var(--line-strong); }
+  .ruler .m { position: absolute; bottom: 0; height: 10px; border-left: 1px solid var(--line-strong); }
+  .ruler .m span { position: absolute; top: 16px; left: 6px; font: 400 11px/1 var(--mono); color: var(--faint); text-transform: uppercase; }
+  .ruler .r { position: absolute; bottom: 0; display: grid; justify-items: center; translate: -50% 0; }
+  .ruler .r i { width: 1px; background: currentColor; }
+  .ruler .r b { width: 9px; height: 9px; border-radius: 50%; background: currentColor; margin-bottom: 4px; }
+  .ruler .r em { font: 400 11px/1 var(--mono); font-style: normal; color: var(--ink); margin-bottom: 6px; white-space: nowrap; }
+  .ruler .now { position: absolute; bottom: -34px; translate: -50% 0; font: 400 11px/1 var(--mono); color: var(--faint); text-transform: uppercase; white-space: nowrap; }
+  .ruler .now::before { content: ""; position: absolute; left: 50%; bottom: 18px; height: 26px; border-left: 1px dashed var(--line-strong); }
+
+  /* The latest release, in front, with its stone. */
+  .latest { padding: 18vh 0 10vh; }
+  .latest .row6 { align-items: center; }
+  .latest .pic { grid-column: 1 / span 3; }
+  .latest .txt { grid-column: 4 / span 3; display: grid; gap: 22px; }
+  .latest h2 { font-size: clamp(64px, 8.4vw, 150px); }
+  .latest h2 span { color: var(--muted); }
+  .latest ul { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+  .latest li { padding: 11px 0; border-bottom: 1px solid var(--line); }
+  .latest li b { font-weight: 500; }
+  .latest .acts { display: flex; gap: 28px; align-items: center; flex-wrap: wrap; }
+
+  /* Every release, as layers: the newest on top. */
+  .layers { padding: 8vh 0 18vh; }
+  .layers > h2 { font-size: clamp(40px, 4.6vw, 80px); margin: 0 calc(var(--gut) + 12px) 5vh; }
+  .layers > h2 span { color: var(--muted); }
+  .filters { margin: 0 calc(var(--gut) + 12px) 22px; display: flex; gap: 24px; font-size: 14px; }
+  .filters button { font: inherit; background: none; border: 0; padding: 0 0 3px; color: var(--muted); cursor: pointer; border-bottom: 1px solid transparent; transition: color 160ms ease; }
+  .filters button:hover { color: var(--ink); }
+  .filters button[aria-pressed="true"] { color: var(--ink); border-color: var(--ink); }
+  .filters sup { font: 400 10px/1 var(--mono); color: var(--faint); margin-left: 2px; }
+  .rel { display: grid; grid-template-columns: repeat(var(--cols), 1fr); margin-inline: var(--gut); border-top: 1px solid var(--line); padding: 24px 0 26px; align-items: baseline; }
+  .rel:last-child { border-bottom: 1px solid var(--line); }
+  .rel > * { padding-inline: 12px; min-width: 0; }
+  .rel .when { font: 400 12px/1.4 var(--mono); color: var(--faint); }
+  .rel .who { font-size: 15px; }
+  .rel .v { font: 400 clamp(34px, 3.4vw, 58px)/0.95 var(--ui); letter-spacing: -0.045em; }
+  .rel .what { grid-column: 4 / span 2; color: var(--muted); }
+  .rel .what b { color: var(--ink); font-weight: 400; }
+  .rel .kind { text-align: right; display: grid; gap: 8px; justify-items: end; }
+  .rel.minor .v, .rel.patch .v { color: var(--muted); }
+  .rel.patch .v { font-size: clamp(26px, 2.4vw, 40px); }
+  .rel.patch { padding: 16px 0 18px; }
+  .rel[hidden] { display: none; }
+
+  .feed { padding: 0 0 16vh; }
+  .feed .row6 { border-top: 1px solid var(--line-strong); padding-top: 26px; row-gap: 22px; }
+  .feed p { grid-column: 1 / span 3; color: var(--muted); max-width: 46ch; }
+  .feed .code { grid-column: 4 / span 3; display: grid; gap: 8px; justify-items: start; }
+
+  @media (max-width: 900px) {
+    .j-top h1, .j-top .lead, .latest .pic, .latest .txt, .feed p, .feed .code { grid-column: 1 / -1; }
+    .j-top h1 { font-size: clamp(48px, 14vw, 96px); }
+    .j-top .lead { margin-top: 22px; }
+    .ruler .m span, .ruler .r em { display: none; }
+    .rel { grid-template-columns: 1fr 1fr; row-gap: 8px; }
+    .rel .what { grid-column: 1 / -1; }
+    .rel .kind { text-align: left; justify-items: start; }
+  }
+</style>
+
+<script>
+  // Filter the layers by program.
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>('.filters button')];
+  const rows = [...document.querySelectorAll<HTMLElement>('.rel')];
+  buttons.forEach((b) => b.addEventListener('click', () => {
+    buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    rows.forEach((row) => { row.hidden = b.dataset.f !== 'all' && row.dataset.p !== b.dataset.f; });
+  }));
+</script>

@@ -1,0 +1,99 @@
+---
+// The legal notice and the privacy of the site, as a sober document.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { LOCALES, langOf } from '../i18n/config';
+import { t, fill } from '../i18n';
+import { CONTACT } from '../lib/family';
+
+const lang = langOf(Astro.url.pathname);
+const text = t(lang);
+const l = text.legal;
+const b = l.blocks;
+// The day this notice was last changed: update it with the text.
+const UPDATED = '2026-12-01';
+const updated = new Intl.DateTimeFormat(LOCALES[lang], { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${UPDATED}T12:00:00Z`));
+---
+
+<BaseLayout title={l.title} description={l.description} page="/legal" ticks={text.chrome.legal} hud={text.chrome.legal}>
+  <section class="l-top" data-hud={l.hudTop}>
+    <div class="row6">
+      <h1 class="d" set:html={l.heading} />
+      <p class="sum muted">{l.summary}</p>
+    </div>
+  </section>
+
+  <section class="zeros" aria-label={l.zerosLabel} data-hud={l.hudZeros}>
+    {l.zeros.map((what) => <div><b>0</b><span>{what}</span></div>)}
+  </section>
+
+  <section class="doc">
+    <div class="block"><h2>{b.publisher.title}</h2><div class="body">
+      <p>{b.publisher.text}</p>
+      <dl class="sheet">
+        <div><dt>{b.publisher.director}</dt><dd>William Machecourt</dd></div>
+        <div><dt>{b.publisher.contact}</dt><dd><a href={`mailto:${CONTACT}`}>{CONTACT}</a></dd></div>
+      </dl>
+      <p class="fine">{b.publisher.fine}</p>
+    </div></div>
+
+    <div class="block"><h2>{b.host.title}</h2><div class="body">
+      <dl class="sheet">
+        <div><dt>{b.host.company}</dt><dd>Vercel Inc.</dd></div>
+        <div><dt>{b.host.address}</dt><dd>{b.host.addressValue}</dd></div>
+        <div><dt>{b.host.site}</dt><dd><a href="https://vercel.com">vercel.com</a></dd></div>
+      </dl>
+    </div></div>
+
+    <div class="block"><h2>{b.privacy.title}</h2><div class="body">
+      {b.privacy.paragraphs.map((p) => <p set:html={p} />)}
+    </div></div>
+
+    <div class="block"><h2>{b.links.title}</h2><div class="body"><p>{b.links.text}</p></div></div>
+
+    <div class="block"><h2>{b.property.title}</h2><div class="body">
+      {b.property.paragraphs.map((p) => <p>{p}</p>)}
+    </div></div>
+
+    <div class="block"><h2>{b.rights.title}</h2><div class="body"><p>{b.rights.text}</p></div></div>
+
+    <p class="upd mono">{fill(l.updated, { date: updated })}</p>
+  </section>
+</BaseLayout>
+
+<style is:global>
+  /* A sober document: the essentials first, then the detail, set on the grid. */
+  .l-top { padding: 128px 0 8vh; }
+  .l-top .row6 { align-items: end; row-gap: 28px; }
+  .l-top h1 { grid-column: 1 / span 4; font-size: clamp(56px, 8vw, 148px); }
+  .l-top h1 span { color: var(--muted); display: block; }
+  .l-top .sum { grid-column: 5 / span 2; max-width: 44ch; }
+
+  /* The privacy summary: three zeros, measured. */
+  .zeros { display: grid; grid-template-columns: repeat(3, 1fr); margin-inline: var(--gut); border-top: 1px solid var(--line-strong); border-bottom: 1px solid var(--line-strong); }
+  .zeros div { padding: 26px 12px 30px; display: grid; gap: 10px; align-content: start; }
+  .zeros div + div { border-left: 1px solid var(--line-strong); }
+  .zeros b { font: 400 clamp(64px, 7vw, 120px)/0.9 var(--ui); letter-spacing: -0.05em; }
+  .zeros span { color: var(--muted); max-width: 40ch; }
+
+  .doc { padding: 12vh 0 16vh; }
+  .block { display: grid; grid-template-columns: repeat(var(--cols), 1fr); margin-inline: var(--gut); border-top: 1px solid var(--line); padding: 30px 0 42px; }
+  .block > * { padding-inline: 12px; }
+  .block h2 { grid-column: 1 / span 2; font: 400 28px/1.15 var(--ui); letter-spacing: -0.03em; }
+  .block .body { grid-column: 3 / span 3; display: grid; gap: 14px; color: var(--muted); }
+  .block .body b { color: var(--ink); font-weight: 400; }
+  .block .body > p { max-width: 52ch; }
+  .block .body dl.sheet { margin-top: 4px; }
+  .block .body dl.sheet dd { color: var(--ink); }
+  .upd { margin: 0 calc(var(--gut) + 12px); }
+
+  @media (max-width: 900px) {
+    .l-top h1, .l-top .sum, .block h2, .block .body { grid-column: 1 / -1; }
+    .l-top h1 { font-size: clamp(44px, 12vw, 80px); }
+    .block .body { margin-top: 14px; }
+    .block dl.sheet div { flex-wrap: wrap; }
+    .block dl.sheet div::after { display: none; }
+    .block dl.sheet dd { text-align: left; width: 100%; }
+    .zeros { grid-template-columns: 1fr; }
+    .zeros div + div { border-left: 0; border-top: 1px solid var(--line-strong); }
+  }
+</style>

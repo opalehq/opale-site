@@ -1,0 +1,245 @@
+---
+// The cut: the four rules every program of the family follows, each shown
+// with its own proof, then how a release ships, then the licenses.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Render from '../components/Render.astro';
+import { langOf } from '../i18n/config';
+import { t } from '../i18n';
+
+const lang = langOf(Astro.url.pathname);
+const text = t(lang);
+const c = text.cut;
+
+// The same sentence in the eight languages of the family: the line of the page's language is lit.
+const sentences = [
+  ['en', 'Install in one command.'],
+  ['fr', 'Installer en une commande.'],
+  ['de', 'Mit einem Befehl installieren.'],
+  ['es', 'Instalar con un solo comando.'],
+  ['it', 'Installare con un solo comando.'],
+  ['pl', 'Instalacja jednym poleceniem.'],
+  ['pt', 'Instalar com um único comando.'],
+  ['ru', 'Установка одной командой.'],
+];
+---
+
+<BaseLayout title={c.title} description={c.description} page="/cut" ticks={text.chrome.cut} hud={text.chrome.cut} preload="commune">
+  <section class="k-hero" data-hud={c.hero.hud}>
+    <div class="stone"><Render name="commune" alt={c.hero.alt} eager /></div>
+    <p class="lead">{c.hero.lead}</p>
+    <h1 class="d stair"><span>{c.hero.lines[0]}</span><span class="b">{c.hero.lines[1]}</span><span class="c">{c.hero.lines[2]}</span></h1>
+  </section>
+
+  <section class="p p1" data-hud={c.local.hud}>
+    <div class="row6">
+      <div class="head rise"><p class="no">{c.local.no}</p><h2 class="d" set:html={c.local.title} /></div>
+      <p class="say rise">{c.local.say}</p>
+      <div class="home rise">
+        <div class="in" data-label={c.local.home}>
+          {c.local.items.map(([what, where]) => <div><b>{what}</b><span>{where}</span></div>)}
+        </div>
+        <div class="out">
+          <span class="zero">0</span>
+          <p set:html={c.local.zero} />
+          <p>{c.local.out}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="p p2" data-hud={c.light.hud}>
+    <div class="row6">
+      <div class="txt rise">
+        <p class="no">{c.light.no}</p>
+        <h2 class="d" set:html={c.light.title} />
+        <p class="say">{c.light.say}</p>
+        <div class="facts mono">{c.light.facts.map((f) => <span set:html={f} />)}</div>
+      </div>
+      <div class="draw rise" role="img" aria-label={c.light.drawing}>
+        <span class="dim w" aria-hidden="true">85 mm</span>
+        <span class="dim h" aria-hidden="true">56 mm</span>
+        <div class="board" aria-hidden="true">
+          <i class="gpio"></i><i class="soc"></i><i class="ram"></i><i class="usb"></i><i class="usb2"></i><i class="eth"></i>
+          <i class="hole h1"></i><i class="hole h2"></i><i class="hole h3"></i><i class="hole h4"></i>
+          <span class="label" set:html={c.light.board} />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="p p3" data-hud={c.documented.hud}>
+    <div class="row6">
+      <div class="head rise">
+        <p class="no">{c.documented.no}</p>
+        <h2 class="d" set:html={c.documented.title} />
+        <p class="say">{c.documented.say}</p>
+      </div>
+      <ul class="langs rise">
+        {sentences.map(([code, line]) => (
+          <li class:list={{ here: code === lang }} lang={code === 'pt' ? 'pt-PT' : code}><span>{code.toUpperCase()}</span><b>{line}</b></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="p p4" data-hud={c.calm.hud}>
+    <div class="row6 top rise"><p class="no">{c.calm.no}</p><h2 class="d" set:html={c.calm.title} /></div>
+    <div class="mid">
+      <div class="act rise">
+        <span class="key" role="img" aria-label={c.calm.keyLabel}>{c.calm.key} <kbd aria-hidden="true">⌘↵</kbd></span>
+        <small>{c.calm.small}</small>
+      </div>
+    </div>
+    <div class="row6 bot rise">
+      <p class="say">{c.calm.say}</p>
+      <ul class="mono">{c.calm.list.map((item) => <li set:html={item} />)}</ul>
+    </div>
+  </section>
+
+  <section class="band" data-hud={c.band.hud}>
+    <p class="mono" set:html={c.band.mag} />
+    <h2 class="d" set:html={c.band.title} />
+  </section>
+
+  <section class="steps" data-hud={c.steps.hud}>
+    <h2 class="d rise">{c.steps.title}</h2>
+    <ol>
+      {c.steps.items.map(([title, body, tag], i) => (
+        <li class="step rise"><span class="n d" aria-hidden="true">{i + 1}</span><h3>{title}</h3><p>{body}</p><span class="tag mono">{tag}</span></li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="lic" data-hud={c.licenses.hud}>
+    <div class="row6">
+      <h2 class="d rise" set:html={c.licenses.title} />
+      <div class="card rise"><span class="mono">S.O.K</span><b>MIT</b><p>{c.licenses.sok}</p></div>
+      <div class="card rise"><span class="mono">Fret</span><b>AGPL-3.0</b><p>{c.licenses.fret}</p></div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style is:global>
+  .k-hero { position: relative; height: 100vh; min-height: 680px; overflow: hidden; }
+  .k-hero .stone { position: absolute; left: 50%; top: 40%; width: min(56vw, 900px); translate: -50% -50%; }
+  .k-hero h1 { position: absolute; left: var(--gut); right: var(--gut); bottom: 10vh; font-size: clamp(60px, 10.4vw, 190px); }
+  .k-hero h1 .b { --at: 2; }
+  .k-hero h1 .c { --at: 1; color: var(--muted); }
+  .k-hero .lead { position: absolute; top: 104px; left: calc(var(--gut) + (100% - 2 * var(--gut)) / 6 * 4 + 12px); width: min(34ch, 30vw); color: var(--muted); }
+
+  /* Four rules, four compositions: each one shows its own proof. */
+  .p { position: relative; padding: 18vh 0 16vh; }
+  .p .no { font: 400 11px/1 var(--mono); letter-spacing: 0.04em; text-transform: uppercase; color: var(--faint); }
+  .p h2 { font-size: clamp(52px, 7.4vw, 136px); }
+  .p h2 span { color: var(--muted); }
+  .p .say { color: var(--muted); font-size: 17px; max-width: 36ch; }
+  .p3 h2, .p2 h2 { font-size: clamp(44px, 5vw, 92px); }
+
+  /* 01 · Local: a map of your home. Everything sits inside the line; outside, only what you plug in. */
+  .p1 .row6 { row-gap: 7vh; }
+  .p1 .head { grid-column: 1 / span 4; display: grid; gap: 22px; }
+  .p1 .say { grid-column: 5 / span 2; align-self: end; }
+  .home { grid-column: 1 / -1; position: relative; display: grid; grid-template-columns: repeat(var(--cols), 1fr); }
+  .home .in { grid-column: 1 / span 4; border: 1px solid var(--line-strong); border-radius: 18px; padding: 22px 24px 26px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px 18px; position: relative; }
+  .home .in::before { content: attr(data-label); position: absolute; top: -9px; left: 20px; padding: 0 8px; background: var(--bg); font: 400 11px/18px var(--mono); text-transform: uppercase; letter-spacing: 0.04em; color: var(--ink); }
+  .home .in div { display: grid; gap: 4px; border-top: 1px solid var(--line); padding-top: 12px; }
+  .home .in b { font: 400 22px/1.1 var(--ui); letter-spacing: -0.02em; }
+  .home .in span { font: 400 12px/1.4 var(--mono); color: var(--faint); }
+  .home .out { grid-column: 5 / span 2; align-self: center; display: grid; gap: 14px; padding-left: 24px; position: relative; }
+  .home .out::before { content: ""; position: absolute; left: -24px; top: 50%; width: 46px; border-top: 1px dashed var(--line-strong); }
+  .home .out p { font: 400 12px/1.5 var(--mono); color: var(--faint); }
+  .home .out p b { color: var(--ink); font-weight: 400; }
+  .home .out .zero { font: 400 clamp(64px, 7vw, 120px)/0.9 var(--ui); letter-spacing: -0.05em; }
+
+  /* 02 · Light: the board drawn at its real proportions, like a technical drawing. */
+  .p2 .row6 { align-items: center; }
+  .p2 .txt { grid-column: 1 / span 2; display: grid; gap: 22px; }
+  .p2 .draw { grid-column: 3 / span 4; position: relative; padding: 46px 64px 40px 58px; }
+  .board { position: relative; aspect-ratio: 85 / 56; border: 1px solid var(--ink); border-radius: 3.5% / 5.3%; }
+  .board i { position: absolute; border: 1px solid var(--line-strong); }
+  .board .soc { left: 34%; top: 30%; width: 17%; height: 26%; border-color: var(--ink); }
+  .board .ram { left: 56%; top: 30%; width: 13%; height: 26%; }
+  .board .gpio { left: 8%; top: 5%; width: 60%; height: 7%; background: repeating-linear-gradient(90deg, var(--line-strong) 0 1px, transparent 1px 6px); }
+  .board .usb { right: -2%; top: 10%; width: 14%; height: 22%; }
+  .board .usb2 { right: -2%; top: 38%; width: 14%; height: 22%; }
+  .board .eth { right: -2%; top: 66%; width: 16%; height: 25%; }
+  .board .hole { width: 4.5%; aspect-ratio: 1; border-radius: 50%; }
+  .board .h1 { left: 3%; top: 4%; } .board .h2 { left: 3%; bottom: 4%; } .board .h3 { left: 66%; top: 4%; } .board .h4 { left: 66%; bottom: 4%; }
+  .board .label { position: absolute; left: 34%; top: 60%; font: 400 11px/1.4 var(--mono); color: var(--faint); text-transform: uppercase; }
+  .dim { position: absolute; font: 400 11px/1 var(--mono); color: var(--faint); display: flex; align-items: center; gap: 10px; }
+  .dim::before, .dim::after { content: ""; flex: 1; border-top: 1px solid var(--line-strong); }
+  .dim.w { left: 58px; right: 64px; top: 14px; }
+  .dim.h { left: 12px; top: 46px; bottom: 40px; width: 14px; flex-direction: column; justify-content: center; writing-mode: vertical-rl; transform: rotate(180deg); }
+  .dim.h::before, .dim.h::after { border-top: 0; border-left: 1px solid var(--line-strong); }
+  .p2 .facts { display: grid; gap: 6px; }
+
+  /* 03 · Documented: the same sentence, in the eight languages. */
+  .p3 .head { grid-column: 1 / span 2; display: grid; gap: 22px; align-content: start; position: sticky; top: 96px; }
+  .p3 .langs { grid-column: 3 / span 4; list-style: none; margin: 0; padding: 0; }
+  .p3 .langs li { display: grid; grid-template-columns: 56px 1fr; align-items: baseline; padding: 14px 0 14px 12px; border-top: 1px solid var(--line); }
+  .p3 .langs li:last-child { border-bottom: 1px solid var(--line); }
+  .p3 .langs span { font: 400 11px/1 var(--mono); color: var(--faint); }
+  .p3 .langs b { font: 400 clamp(26px, 3vw, 50px)/1.05 var(--ui); letter-spacing: -0.035em; color: var(--muted); }
+  .p3 .langs li.here b { color: var(--ink); }
+
+  /* 04 · Calm: an almost empty screen, with one action in it. That is the proof. */
+  .p4 { min-height: 100vh; display: grid; grid-template-rows: auto 1fr auto; padding-bottom: 10vh; }
+  .p4 .top { align-items: start; }
+  .p4 .top .no { grid-column: 1; }
+  .p4 .top h2 { grid-column: 2 / span 5; font-size: clamp(40px, 4.6vw, 84px); }
+  .p4 .mid { display: grid; place-items: center; padding: 10vh 0; }
+  .p4 .act { display: grid; gap: 14px; justify-items: center; }
+  .p4 .act .key { font-size: 15px; padding: 17px 20px; gap: 14px; }
+  .p4 .act .key kbd { font: 400 12px/1 var(--mono); opacity: 0.6; }
+  .p4 .act small { font: 400 11px/1 var(--mono); color: var(--faint); text-transform: uppercase; letter-spacing: 0.04em; }
+  .p4 .bot .say { grid-column: 1 / span 2; }
+  .p4 .bot ul { grid-column: 5 / span 2; margin: 0; padding: 0 12px; list-style: none; display: grid; gap: 6px; }
+
+  /* The dark room: the silica band. */
+  .band { position: relative; height: 90vh; min-height: 560px; background: #000 url(/img/silice-1.webp) center / cover; color: var(--night-ink); overflow: hidden; }
+  .band::before { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(0,0,0,0.78), rgba(0,0,0,0.05) 60%); }
+  .band h2 { position: absolute; left: calc(var(--gut) + 12px); bottom: 10vh; font-size: clamp(52px, 7vw, 130px); max-width: 12ch; }
+  .band h2 span { color: rgba(243,242,239,0.6); }
+  .band .mono { position: absolute; top: 96px; left: calc(var(--gut) + 12px); color: var(--night-faint); }
+  .band .mono b { color: var(--night-ink); }
+
+  /* How a release leaves the workshop. */
+  .steps { padding: 16vh 0 12vh; }
+  .steps h2 { font-size: clamp(44px, 5.4vw, 96px); margin: 0 calc(var(--gut) + 12px) 7vh; }
+  .steps ol { list-style: none; margin: 0; padding: 0; }
+  .step { display: grid; grid-template-columns: repeat(var(--cols), 1fr); margin-inline: var(--gut); border-top: 1px solid var(--line-strong); padding: 26px 0 30px; align-items: baseline; }
+  .step:last-child { border-bottom: 1px solid var(--line-strong); }
+  .step > * { padding-inline: 12px; }
+  .step .n { font-size: clamp(40px, 4vw, 68px); }
+  .step h3 { grid-column: 2 / span 2; font: 400 26px/1.15 var(--ui); letter-spacing: -0.03em; }
+  .step p { grid-column: 4 / span 2; color: var(--muted); }
+  .step .tag { grid-column: 6; text-align: right; }
+
+  .lic { padding: 10vh 0 18vh; }
+  .lic .row6 { row-gap: 40px; }
+  .lic h2 { grid-column: 1 / span 3; font-size: clamp(44px, 5.4vw, 96px); }
+  .lic h2 span { color: var(--muted); }
+  .lic .card { grid-column: span 3; border-top: 1px solid var(--line-strong); padding-top: 18px; display: grid; gap: 10px; }
+  .lic .card:first-of-type { grid-column: 1 / span 3; }
+  .lic .card b { font: 400 40px/1 var(--ui); letter-spacing: -0.04em; }
+  .lic .card p { color: var(--muted); max-width: 44ch; }
+
+  @media (max-width: 900px) {
+    .k-hero h1 { font-size: clamp(48px, 14vw, 96px); }
+    .k-hero .lead { left: calc(var(--gut) + 12px); right: calc(var(--gut) + 12px); width: auto; }
+    .p h2 { font-size: clamp(40px, 12vw, 72px); }
+    .p1 .head, .p1 .say, .home .in, .home .out, .p2 .txt, .p2 .draw, .p3 .head, .p3 .langs, .p4 .top .no, .p4 .top h2, .p4 .bot .say, .p4 .bot ul { grid-column: 1 / -1; }
+    .p4 .top { row-gap: 22px; }
+    .p3 .head { position: static; margin-bottom: 28px; }
+    .home .in { grid-template-columns: 1fr; }
+    .home .out { padding: 28px 0 0; }
+    .home .out::before { display: none; }
+    .p2 .draw { margin-top: 32px; padding: 40px 12px 12px 40px; }
+    .dim.w { left: 40px; right: 12px; }
+    .dim.h { left: 8px; top: 40px; bottom: 12px; }
+    .p4 .bot ul { padding: 0 12px; margin-top: 16px; }
+    .step { grid-template-columns: 56px 1fr; row-gap: 8px; }
+    .step h3, .step p, .step .tag { grid-column: 2; text-align: left; }
+    .lic h2, .lic .card, .lic .card:first-of-type { grid-column: 1 / -1; }
+  }
+</style>

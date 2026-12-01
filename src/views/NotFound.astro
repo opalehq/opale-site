@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Render from '../components/Render.astro';
+import { langOf, localize } from '../i18n/config';
+import { t } from '../i18n';
+
+const lang = langOf(Astro.url.pathname);
+const text = t(lang);
+const n = text.notFound;
+---
+
+<BaseLayout title={n.title} description={text.meta.description} page="/404" ticks="404" hud="404" noindex>
+  <section class="nf">
+    <div class="stone"><Render name="commune" alt="" eager /></div>
+    <div class="row6">
+      <h1 class="d" set:html={n.heading} />
+      <div class="txt"><p class="muted">{n.text}</p><a class="key" href={localize('/', lang)}>{n.home}</a></div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style is:global>
+  .nf { position: relative; min-height: 100vh; display: grid; align-content: end; padding: 120px 0 14vh; overflow: hidden; }
+  .nf .stone { position: absolute; left: 50%; top: 42%; width: min(60vw, 900px); translate: -50% -50%; filter: brightness(0.32) contrast(1.1); }
+  .nf .row6 { position: relative; align-items: end; row-gap: 28px; }
+  .nf h1 { grid-column: 1 / span 4; font-size: clamp(56px, 8vw, 148px); }
+  .nf h1 span { color: var(--muted); display: block; }
+  .nf .txt { grid-column: 5 / span 2; display: grid; gap: 22px; justify-items: start; }
+  @media (max-width: 900px) { .nf h1, .nf .txt { grid-column: 1 / -1; } .nf .stone { width: 120vw; } }
+</style>
