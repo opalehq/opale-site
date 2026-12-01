@@ -1,7 +1,7 @@
 // The family: every address and fact the pages share, in one place. When the
 // GitHub organisation is renamed, only ORG changes here.
 
-export const ORG = 'SOKTeam';
+export const ORG = 'opalehq';
 export const GITHUB = `https://github.com/${ORG}`;
 export const CONTACT = 'williammachecourt@gmail.com';
 export const AUTHOR_SITE = 'https://william-machecourt.dev';
@@ -35,7 +35,7 @@ export const PRODUCTS: Product[] = [
     site: 'https://sokfromsokteam.vercel.app',
     license: 'MIT',
     platforms: 'macOS, Windows, Linux, Docker',
-    install: 'image: <b>ghcr.io/sokteam/sok-server:latest</b>',
+    install: 'image: <b>ghcr.io/opalehq/sok-server:latest</b>',
     render: 'sok',
   },
   {
@@ -47,7 +47,7 @@ export const PRODUCTS: Product[] = [
     site: 'https://fretfromsokteam.vercel.app',
     license: 'AGPL-3.0',
     platforms: 'Docker, Linux',
-    install: 'docker run -d -p 8080:8080 <b>ghcr.io/sokteam/fret:latest</b>',
+    install: 'docker run -d -p 8080:8080 <b>ghcr.io/opalehq/fret:latest</b>',
     render: 'fret',
   },
 ];
