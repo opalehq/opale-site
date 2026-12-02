@@ -238,7 +238,7 @@ const en = {
     releases: { one: 'release', few: 'releases', many: 'releases', other: 'releases' },
     since: 'Since {month}.',
     numbers: ['Zero', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen', 'Seventeen', 'Eighteen', 'Nineteen', 'Twenty'],
-    lead: 'Everything that left the workshop this year, program by program. Each release is published on GitHub with its notes, and shows up here.',
+    lead: 'Everything that left the workshop this year, program by program. Each release is published on GitHub with its notes, and shows up here the same day.',
     ruler: 'The releases of {year}, month by month.',
     today: 'Today',
     hudTop: '{year} · <b>{count} {releases}</b>',

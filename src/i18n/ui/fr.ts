@@ -236,7 +236,7 @@ const fr: Dict = {
     releases: { one: 'version', few: 'versions', many: 'versions', other: 'versions' },
     since: 'Depuis {month}.',
     numbers: ['Zéro', 'Une', 'Deux', 'Trois', 'Quatre', 'Cinq', 'Six', 'Sept', 'Huit', 'Neuf', 'Dix', 'Onze', 'Douze', 'Treize', 'Quatorze', 'Quinze', 'Seize', 'Dix-sept', 'Dix-huit', 'Dix-neuf', 'Vingt'],
-    lead: 'Tout ce qui est sorti de l’atelier cette année, logiciel par logiciel. Chaque version est publiée sur GitHub avec ses notes, et arrive ici.',
+    lead: 'Tout ce qui est sorti de l’atelier cette année, logiciel par logiciel. Chaque version est publiée sur GitHub avec ses notes, et arrive ici le jour même.',
     ruler: 'Les versions de {year}, mois par mois.',
     today: 'Aujourd’hui',
     hudTop: '{year} · <b>{count} {releases}</b>',

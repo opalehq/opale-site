@@ -236,7 +236,7 @@ const es: Dict = {
     releases: { one: 'versión', few: 'versiones', many: 'versiones', other: 'versiones' },
     since: 'Desde {month}.',
     numbers: ['Cero', 'Una', 'Dos', 'Tres', 'Cuatro', 'Cinco', 'Seis', 'Siete', 'Ocho', 'Nueve', 'Diez', 'Once', 'Doce', 'Trece', 'Catorce', 'Quince', 'Dieciséis', 'Diecisiete', 'Dieciocho', 'Diecinueve', 'Veinte'],
-    lead: 'Todo lo que ha salido del taller este año, programa por programa. Cada versión se publica en GitHub con sus notas y aparece aquí.',
+    lead: 'Todo lo que ha salido del taller este año, programa por programa. Cada versión se publica en GitHub con sus notas y aparece aquí el mismo día.',
     ruler: 'Las versiones de {year}, mes a mes.',
     today: 'Hoy',
     hudTop: '{year} · <b>{count} {releases}</b>',
