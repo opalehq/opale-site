@@ -49,7 +49,11 @@ case $WHAT in
   tourne|revele|silice) LIST=($WHAT) ;;
   *) echo "Séquence inconnue : $WHAT (tourne, revele, silice ou all)"; exit 1 ;;
 esac
-[[ -n $LIGHT && " ${LIST[*]} " == *" silice "* ]] && echo "Note : la silice est toujours une pièce sombre, elle est rendue sans --light."
+# The silica is always a dark room: it has no light version, the site plays the dark one in both themes.
+if [[ -n $LIGHT && " ${LIST[*]} " == *" silice "* ]]; then
+  echo "Note : la silice est toujours une pièce sombre, elle n'a pas de version claire."
+  LIST=(${LIST:#silice})
+fi
 
 # Keep the Mac awake (no sleep) for as long as this script runs.
 caffeinate -i -w $$ &
@@ -59,7 +63,7 @@ fmt() { printf '%dh%02d' $(( $1 / 3600 )) $(( $1 % 3600 / 60 )); }
 for NAME in $LIST; do
   N=${FRAMES[$NAME]}; (( LIMIT > 0 && LIMIT < N )) && N=$LIMIT
   OUT="sequences/$NAME$SUFFIX"; mkdir -p "$OUT"
-  LIGHTARG=$LIGHT; [[ $NAME == silice ]] && LIGHTARG=""
+  LIGHTARG=$LIGHT
   echo "== $NAME : $N images dans 3d/$OUT"
   START=$SECONDS; DONE=0
   for ((f = 0; f < N; f++)); do
