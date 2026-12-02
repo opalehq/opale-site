@@ -4,9 +4,135 @@
   "redirects": [
     {
       "source": "/",
-      "has": [{ "type": "header", "key": "accept-language", "value": "^fr.*$" }],
-      "missing": [{ "type": "header", "key": "referer", "value": "^https://opalehq\\.dev(/.*)?$" }],
+      "has": [
+        {
+          "type": "header",
+          "key": "accept-language",
+          "value": "^fr.*$"
+        }
+      ],
+      "missing": [
+        {
+          "type": "header",
+          "key": "referer",
+          "value": "^https://opalehq\\.dev(/.*)?$"
+        }
+      ],
       "destination": "/fr",
+      "permanent": false
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "header",
+          "key": "accept-language",
+          "value": "^de.*$"
+        }
+      ],
+      "missing": [
+        {
+          "type": "header",
+          "key": "referer",
+          "value": "^https://opalehq\\.dev(/.*)?$"
+        }
+      ],
+      "destination": "/de",
+      "permanent": false
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "header",
+          "key": "accept-language",
+          "value": "^es.*$"
+        }
+      ],
+      "missing": [
+        {
+          "type": "header",
+          "key": "referer",
+          "value": "^https://opalehq\\.dev(/.*)?$"
+        }
+      ],
+      "destination": "/es",
+      "permanent": false
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "header",
+          "key": "accept-language",
+          "value": "^it.*$"
+        }
+      ],
+      "missing": [
+        {
+          "type": "header",
+          "key": "referer",
+          "value": "^https://opalehq\\.dev(/.*)?$"
+        }
+      ],
+      "destination": "/it",
+      "permanent": false
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "header",
+          "key": "accept-language",
+          "value": "^pl.*$"
+        }
+      ],
+      "missing": [
+        {
+          "type": "header",
+          "key": "referer",
+          "value": "^https://opalehq\\.dev(/.*)?$"
+        }
+      ],
+      "destination": "/pl",
+      "permanent": false
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "header",
+          "key": "accept-language",
+          "value": "^pt.*$"
+        }
+      ],
+      "missing": [
+        {
+          "type": "header",
+          "key": "referer",
+          "value": "^https://opalehq\\.dev(/.*)?$"
+        }
+      ],
+      "destination": "/pt",
+      "permanent": false
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "header",
+          "key": "accept-language",
+          "value": "^ru.*$"
+        }
+      ],
+      "missing": [
+        {
+          "type": "header",
+          "key": "referer",
+          "value": "^https://opalehq\\.dev(/.*)?$"
+        }
+      ],
+      "destination": "/ru",
       "permanent": false
     }
   ]

@@ -15,7 +15,7 @@ export default defineConfig({
         sitemap({
             // Each page lists its translations (xhtml:link), as the hreflang tags do.
             // Keep in step with LANGUAGES in src/i18n/config.ts.
-            i18n: { defaultLocale: 'en', locales: { en: 'en', fr: 'fr' } },
+            i18n: { defaultLocale: 'en', locales: { en: 'en', fr: 'fr', de: 'de', es: 'es', it: 'it', pl: 'pl', pt: 'pt-PT', ru: 'ru' } },
         }),
     ],
     vite: {

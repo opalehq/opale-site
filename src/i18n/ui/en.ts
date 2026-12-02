@@ -232,14 +232,16 @@ const en = {
   journal: {
     title: 'The journal · Opale',
     description: 'Every release of the Opale programs, newest first, with a feed to follow them.',
-    countOne: 'One release.',
-    countMany: '{count} releases.',
+    // The count of the year: "Eleven releases." The form of "releases" follows
+    // the plural rules of the language (one, few, many, other).
+    count: '{count} {releases}.',
+    releases: { one: 'release', few: 'releases', many: 'releases', other: 'releases' },
     since: 'Since {month}.',
     numbers: ['Zero', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen', 'Seventeen', 'Eighteen', 'Nineteen', 'Twenty'],
     lead: 'Everything that left the workshop this year, program by program. Each release is published on GitHub with its notes, and shows up here.',
     ruler: 'The releases of {year}, month by month.',
     today: 'Today',
-    hudTop: '{year} · <b>{count} releases</b>',
+    hudTop: '{year} · <b>{count} {releases}</b>',
     latest: {
       tag: '{date} · Latest release',
       notes: 'Read the notes',
@@ -267,6 +269,7 @@ const en = {
     kinds: { major: 'Major', minor: 'New features', patch: 'Fix' },
     notes: {
       'fret-1.0.0': '<b>First public release.</b> Each file travels as a parcel, all the way to your folder.',
+      'sok-1.6.1': '<b>S.O.K joins Opale.</b> New addresses, and on Windows the settings move to your user folder.',
       'sok-1.6.0': '<b>A new look</b> for the app and the server. S.O.K Server converts to MKV, fills in the track languages and writes the title, year and poster into the files.',
       'sok-1.5.0': 'Service keys are <b>encrypted</b>, and new names no longer end with a dot or a space.',
       'sok-1.4.0': '<b>Drop anything</b> on the home page: S.O.K sorts by type. An undo button, and a History page.',

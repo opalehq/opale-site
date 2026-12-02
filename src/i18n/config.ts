@@ -1,9 +1,9 @@
-// The languages of the site. English is at the root (/colors), the others
-// under their code (/fr/colors). The family promise is eight languages
-// (en, fr, de, es, it, pl, pt-PT, ru): a language joins this list, the
-// sitemap (astro.config.mjs) and vercel.json once its file in ui/ is complete.
+// The languages of the site, the eight of the family. English is at the root
+// (/colors), the others under their code (/fr/colors); pt is European
+// Portuguese (pt-PT). A language is listed here, in the sitemap
+// (astro.config.mjs) and in vercel.json.
 
-export const LANGUAGES = ['en', 'fr'] as const;
+export const LANGUAGES = ['en', 'fr', 'de', 'es', 'it', 'pl', 'pt', 'ru'] as const;
 export type Lang = (typeof LANGUAGES)[number];
 export const DEFAULT_LANG: Lang = 'en';
 /** The languages with a prefix in their addresses. */
@@ -13,13 +13,28 @@ export const OTHER_LANGUAGES = LANGUAGES.filter((lang) => lang !== DEFAULT_LANG)
 export const LANGUAGE_NAMES: Record<Lang, string> = {
   en: 'English',
   fr: 'Français',
+  de: 'Deutsch',
+  es: 'Español',
+  it: 'Italiano',
+  pl: 'Polski',
+  pt: 'Português',
+  ru: 'Русский',
 };
 
 /** The tag of each language, for Open Graph, hreflang and the dates. */
 export const LOCALES: Record<Lang, string> = {
   en: 'en-US',
   fr: 'fr-FR',
+  de: 'de-DE',
+  es: 'es-ES',
+  it: 'it-IT',
+  pl: 'pl-PL',
+  pt: 'pt-PT',
+  ru: 'ru-RU',
 };
+
+/** The tag of each language in lang and hreflang: its code, but pt-PT for pt. */
+export const htmlLang = (lang: Lang): string => (lang === 'pt' ? 'pt-PT' : lang);
 
 export function isLang(value: string | undefined): value is Lang {
   return LANGUAGES.includes(value as Lang);

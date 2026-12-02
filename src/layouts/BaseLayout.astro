@@ -3,7 +3,7 @@
 // the corners (where you are, what you are looking at), the footer.
 import '../styles/global.css';
 import Logo from '../components/Logo.astro';
-import { LANGUAGES, LANGUAGE_NAMES, LOCALES, langOf, localize, unlocalize, type Lang } from '../i18n/config';
+import { LANGUAGES, LANGUAGE_NAMES, LOCALES, htmlLang, langOf, localize, unlocalize, type Lang } from '../i18n/config';
 import { t } from '../i18n';
 import { GITHUB } from '../lib/family';
 
@@ -29,7 +29,7 @@ const site = Astro.site!;
 const canonical = new URL(Astro.url.pathname, site);
 const image = new URL('/og-image.png', site);
 const path = unlocalize(Astro.url.pathname);
-const alternates = LANGUAGES.map((other) => ({ lang: other, href: new URL(localize(path, other), site).href }));
+const alternates = LANGUAGES.map((other) => ({ lang: htmlLang(other), href: new URL(localize(path, other), site).href }));
 const ogLocale = (l: Lang) => LOCALES[l].replace('-', '_');
 
 const nav = [
@@ -46,7 +46,7 @@ const feed = new URL(localize('/journal.xml', lang), site).href;
 ---
 
 <!doctype html>
-<html lang={lang} class="no-js">
+<html lang={htmlLang(lang)} class="no-js">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -104,7 +104,7 @@ const feed = new URL(localize('/journal.xml', lang), site).href;
       </nav>
       <p class="langs mono">
         {LANGUAGES.map((other) => (
-          <a href={localize(path, other)} hreflang={other} lang={other} aria-current={other === lang ? 'true' : undefined}>{LANGUAGE_NAMES[other]}</a>
+          <a href={localize(path, other)} hreflang={htmlLang(other)} lang={htmlLang(other)} aria-current={other === lang ? 'true' : undefined}>{LANGUAGE_NAMES[other]}</a>
         ))}
       </p>
     </div>
@@ -120,7 +120,7 @@ const feed = new URL(localize('/journal.xml', lang), site).href;
       <a href={GITHUB}>{text.chrome.github}</a>
       <span class="langs" role="group" aria-label={text.chrome.language}>
         {LANGUAGES.map((other) => (
-          <a href={localize(path, other)} hreflang={other} lang={other} aria-current={other === lang ? 'true' : undefined}>{other.toUpperCase()}</a>
+          <a href={localize(path, other)} hreflang={htmlLang(other)} lang={htmlLang(other)} aria-current={other === lang ? 'true' : undefined}>{other.toUpperCase()}</a>
         ))}
       </span>
       <span class="credit">{text.chrome.credit}</span>
@@ -148,10 +148,10 @@ const feed = new URL(localize('/journal.xml', lang), site).href;
       /* The menu on a phone: the whole screen, the pages set large. */
       .menu { position: fixed; inset: 0; z-index: 8; background: var(--bg); padding: 96px calc(var(--gut) + 12px) 40px; display: grid; align-content: space-between; overflow-y: auto; }
       .menu[hidden] { display: none; }
-      .menu ul { list-style: none; margin: 0; padding: 0; display: grid; }
-      .menu li a { display: block; padding: 10px 0; border-bottom: 1px solid var(--line); font: 400 clamp(34px, 9vw, 52px)/1.05 var(--ui); letter-spacing: -0.045em; }
+      .menu ul { list-style: none; margin: 0; padding: 0; display: grid; min-width: 0; }
+      .menu li a { display: block; overflow-wrap: break-word; hyphens: auto; padding: 10px 0; border-bottom: 1px solid var(--line); font: 400 clamp(34px, 9vw, 52px)/1.05 var(--ui); letter-spacing: -0.045em; }
       .menu li a[aria-current="page"] { color: var(--muted); }
-      .menu .langs { display: flex; gap: 18px; margin-top: 32px; }
+      .menu .langs { display: flex; flex-wrap: wrap; gap: 10px 18px; margin-top: 32px; }
       .menu .langs a[aria-current] { color: var(--ink); }
 
       .site-foot { position: relative; z-index: 5; display: grid; grid-template-columns: repeat(var(--cols), 1fr); row-gap: 14px; margin-inline: var(--gut); border-top: 1px solid var(--line);

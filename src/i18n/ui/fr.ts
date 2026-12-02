@@ -232,14 +232,14 @@ const fr: Dict = {
   journal: {
     title: 'Le journal · Opale',
     description: 'Toutes les versions des logiciels Opale, la plus récente en haut, avec un flux pour les suivre.',
-    countOne: 'Une version.',
-    countMany: '{count} versions.',
+    count: '{count} {releases}.',
+    releases: { one: 'version', few: 'versions', many: 'versions', other: 'versions' },
     since: 'Depuis {month}.',
     numbers: ['Zéro', 'Une', 'Deux', 'Trois', 'Quatre', 'Cinq', 'Six', 'Sept', 'Huit', 'Neuf', 'Dix', 'Onze', 'Douze', 'Treize', 'Quatorze', 'Quinze', 'Seize', 'Dix-sept', 'Dix-huit', 'Dix-neuf', 'Vingt'],
     lead: 'Tout ce qui est sorti de l’atelier cette année, logiciel par logiciel. Chaque version est publiée sur GitHub avec ses notes, et arrive ici.',
     ruler: 'Les versions de {year}, mois par mois.',
     today: 'Aujourd’hui',
-    hudTop: '{year} · <b>{count} versions</b>',
+    hudTop: '{year} · <b>{count} {releases}</b>',
     latest: {
       tag: '{date} · Dernière version',
       notes: 'Lire les notes',
@@ -267,6 +267,7 @@ const fr: Dict = {
     kinds: { major: 'Majeure', minor: 'Nouveautés', patch: 'Correctif' },
     notes: {
       'fret-1.0.0': '<b>Première version publique.</b> Chaque fichier voyage comme un colis, jusqu’à votre dossier.',
+      'sok-1.6.1': '<b>S.O.K rejoint Opale.</b> De nouvelles adresses, et sous Windows les réglages passent dans votre dossier utilisateur.',
       'sok-1.6.0': '<b>Nouvelle apparence</b> pour l’appli et le serveur. S.O.K Server convertit en MKV, remplit les langues des pistes et écrit le titre, l’année et l’affiche dans les fichiers.',
       'sok-1.5.0': 'Les clés des services sont <b>chiffrées</b>, et les nouveaux noms ne finissent plus par un point ou une espace.',
       'sok-1.4.0': '<b>Déposez n’importe quoi</b> sur l’accueil : S.O.K trie par type. Un bouton pour annuler, et une page Historique.',

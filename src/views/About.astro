@@ -56,6 +56,33 @@ const rowLinks = [`${GITHUB}`, `${GITHUB}`, null, null];
   </section>
 </BaseLayout>
 
+<script>
+  // The stair of the title is drawn for English: in some languages a line is
+  // longer and would pass the right edge. The title then gets smaller, just
+  // enough for its longest line to keep the same margin as on the left.
+  const title = document.querySelector<HTMLElement>('.wall h1');
+  if (title) {
+    const textBox = (el: Element) => {
+      const range = document.createRange();
+      range.selectNodeContents(el);
+      return range.getBoundingClientRect();
+    };
+    const fit = () => {
+      title.style.fontSize = '';
+      const spans = [...title.querySelectorAll('span')];
+      const limit = document.documentElement.clientWidth - textBox(spans[0]).left;
+      let scale = 1;
+      for (const span of spans) {
+        const box = textBox(span);
+        if (box.right > limit) scale = Math.min(scale, (limit - box.left) / box.width);
+      }
+      if (scale < 1) title.style.fontSize = `${Math.floor(parseFloat(getComputedStyle(title).fontSize) * scale)}px`;
+    };
+    document.fonts.ready.then(fit);
+    addEventListener('resize', fit);
+  }
+</script>
+
 <style is:global>
   /* Pure type, like a statement on a wall. */
   .wall { min-height: 100vh; display: grid; align-content: center; padding: 120px 0 10vh; }
