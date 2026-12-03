@@ -1,6 +1,7 @@
 ---
 // The frame of every page: the grid, the grain, the header set on the grid,
 // the corners (where you are, what you are looking at), the footer.
+import Analytics from '@vercel/analytics/astro'
 import '../styles/global.css';
 import Logo from '../components/Logo.astro';
 import { LANGUAGES, LANGUAGE_NAMES, LOCALES, htmlLang, langOf, localize, unlocalize, type Lang } from '../i18n/config';
@@ -79,6 +80,7 @@ const feed = new URL(localize('/journal.xml', lang), site).href;
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <script is:inline>document.documentElement.classList.remove('no-js');</script>
+    <Analytics />
   </head>
   <body>
     <a class="skip" href="#main">{text.chrome.skip}</a>
