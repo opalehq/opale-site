@@ -1,7 +1,8 @@
 # The opal of the Opale site: a white cabochon, one raking light, rendered with Cycles.
-# Usage: blender -b -P opale.py -- <out.png> [--rot DEG] [--tint R,G,B] [--fire 0..1]
-#                                   [--res WxH] [--samples N]
-import bpy, math, sys
+# Usage: blender -b -P opale.py -- <out.png> [--rot DEG] [--palette P] [--fire 0..1] [--light]
+#                                   [--shape cabochon|shard] [--seed N] [--res WxH] [--samples N]
+# A shard is a chip broken off the stone, for a tool: the seed gives each tool its own break.
+import bpy, bmesh, math, random, sys
 from mathutils import Vector
 
 args = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
@@ -9,11 +10,22 @@ OUT = args[0] if args and not args[0].startswith('--') else '/tmp/opale.png'
 def opt(name, default):
     return args[args.index(name) + 1] if name in args else default
 ROT = float(opt('--rot', 18))
-PALETTE = opt('--palette', 'white')  # white | sok | fret
+PALETTE = opt('--palette', 'white')  # white | sok | fret | trueflac
 LIGHT = '--light' in args  # lit for a light page: a bright room, a softer key
-FIRE = float(opt('--fire', 1.0))
+SHARD = '--shape' in args and opt('--shape', '') == 'shard'
+# On a light page a shard needs a stronger fire to hold its colour (see the knobs below).
+FIRE = float(opt('--fire', 1.4 if SHARD and LIGHT else 1.0))
 RES = tuple(int(x) for x in opt('--res', '1600x1000').split('x'))
 SAMPLES = int(opt('--samples', 96))
+SHAPE = 'shard' if SHARD else 'cabochon'
+SEED = int(opt('--seed', 1))
+# Lighting knobs. A shard's flat faces each take one tone, so in the bright room of a light
+# page its top faces turned page-white: a shard gets a darker room, a stronger side light and
+# a lower camera (more of the flanks, less of the top). Chosen by the user 2026-12-11.
+AMBIENT = float(opt('--ambient', 0.3 if SHARD else 0.62))  # grey level of the room on a light page
+TOP = float(opt('--top', 30 if SHARD and LIGHT else 90))   # the light from above
+KEY = float(opt('--key', (320 if SHARD else 160) if LIGHT else 300))
+CAM_Z = float(opt('--cam-z', 2.2 if SHARD else 3.4))
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 scene = bpy.context.scene
@@ -47,21 +59,56 @@ scene.view_settings.look = 'None'
 
 # ---------- World: black, with a faint cool sky so the polish is never dead ----------
 world = bpy.data.worlds.new('Black'); scene.world = world; world.use_nodes = True
-world.node_tree.nodes['Background'].inputs['Color'].default_value = (0.62, 0.62, 0.6, 1) if LIGHT else (0.004, 0.0045, 0.005, 1)
+world.node_tree.nodes['Background'].inputs['Color'].default_value = (AMBIENT, AMBIENT, AMBIENT * 0.97, 1) if LIGHT else (0.004, 0.0045, 0.005, 1)
 
-# ---------- The stone: a flat-backed cabochon, slightly irregular ----------
-bpy.ops.mesh.primitive_uv_sphere_add(segments=160, ring_count=80, radius=1)
-stone = bpy.context.object; stone.name = 'Opale'
-stone.scale = (1.42, 1.0, 0.5)
-bpy.ops.object.transform_apply(scale=True)
-bpy.ops.object.mode_set(mode='EDIT')
-bpy.ops.mesh.select_all(action='SELECT')
-bpy.ops.mesh.bisect(plane_co=(0, 0, -0.08), plane_no=(0, 0, 1), clear_inner=True, use_fill=True)
-bpy.ops.object.mode_set(mode='OBJECT')
-bpy.ops.object.shade_smooth()
-stone.location.z = 0.08
-tex = bpy.data.textures.new('Hand', 'CLOUDS'); tex.noise_scale = 1.8
-mod = stone.modifiers.new('Hand', 'DISPLACE'); mod.texture = tex; mod.strength = 0.02
+def cabochon():
+    """A flat-backed cabochon, slightly irregular."""
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=160, ring_count=80, radius=1)
+    stone = bpy.context.object
+    stone.scale = (1.42, 1.0, 0.5)
+    bpy.ops.object.transform_apply(scale=True)
+    bpy.ops.object.mode_set(mode='EDIT')
+    bpy.ops.mesh.select_all(action='SELECT')
+    bpy.ops.mesh.bisect(plane_co=(0, 0, -0.08), plane_no=(0, 0, 1), clear_inner=True, use_fill=True)
+    bpy.ops.object.mode_set(mode='OBJECT')
+    bpy.ops.object.shade_smooth()
+    stone.location.z = 0.08
+    tex = bpy.data.textures.new('Hand', 'CLOUDS'); tex.noise_scale = 1.8
+    mod = stone.modifiers.new('Hand', 'DISPLACE'); mod.texture = tex; mod.strength = 0.02
+    return stone
+
+def shard():
+    """A chip broken off the stone: flat fracture faces with softened edges, one side
+    still domed like the polished cabochon, resting on its broken base."""
+    rnd = random.Random(SEED)
+    bm = bmesh.new()
+    # The broken faces: random points on a squashed, elongated blob.
+    for _ in range(26):
+        a, b = rnd.uniform(0, 2 * math.pi), rnd.uniform(-1, 1)
+        r = math.sqrt(1 - b * b)
+        bm.verts.new((1.25 * r * math.cos(a) * rnd.uniform(0.75, 1.0),
+                      0.7 * r * math.sin(a) * rnd.uniform(0.75, 1.0),
+                      0.55 * b * rnd.uniform(0.8, 1.0)))
+    bmesh.ops.convex_hull(bm, input=bm.verts)
+    # Rest it on a flat break.
+    bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=(0, 0, -0.18),
+                           plane_no=(0, 0, 1), clear_inner=True)
+    bmesh.ops.holes_fill(bm, edges=[e for e in bm.edges if e.is_boundary])
+    bmesh.ops.bevel(bm, geom=bm.edges[:], offset=0.035, segments=4, affect='EDGES', profile=0.5, clamp_overlap=True)
+    me = bpy.data.meshes.new('Shard'); bm.to_mesh(me); bm.free()
+    stone = bpy.data.objects.new('Shard', me); bpy.context.collection.objects.link(stone)
+    bpy.context.view_layer.objects.active = stone; stone.select_set(True)
+    bpy.ops.object.shade_smooth_by_angle(angle=math.radians(40))
+    stone.location.z = 0.18
+    # Conchoidal ripples on the breaks, very faint.
+    sub = stone.modifiers.new('Fine', 'SUBSURF'); sub.levels = sub.render_levels = 2; sub.subdivision_type = 'SIMPLE'
+    tex = bpy.data.textures.new('Break', 'CLOUDS'); tex.noise_scale = 0.6
+    mod = stone.modifiers.new('Break', 'DISPLACE'); mod.texture = tex; mod.strength = 0.012
+    return stone
+
+# ---------- The stone ----------
+stone = shard() if SHAPE == 'shard' else cabochon()
+stone.name = 'Opale'
 stone.rotation_euler.z = math.radians(ROT)
 
 m = bpy.data.materials.new('Opale'); m.use_nodes = True; stone.data.materials.append(m)
@@ -152,6 +199,9 @@ PALETTES = {
     # Fret: signal yellow, from amber to a greenish gold.
     'fret':  [(0.00, (1.00, 0.62, 0.00)), (0.30, (1.00, 0.80, 0.00)), (0.55, (0.85, 0.85, 0.05)),
               (0.78, (1.00, 0.50, 0.02)), (1.00, (1.00, 0.62, 0.00))],
+    # trueflac: the blue of its logo, from deep blue to cyan.
+    'trueflac': [(0.00, (0.05, 0.40, 1.00)), (0.30, (0.10, 0.60, 1.00)), (0.55, (0.00, 0.80, 0.95)),
+                 (0.78, (0.20, 0.35, 1.00)), (1.00, (0.05, 0.40, 1.00))],
 }
 stops = PALETTES[PALETTE]
 cr.elements[0].position, cr.elements[0].color = stops[0][0], (*stops[0][1], 1)
@@ -191,14 +241,14 @@ def light(name, loc, size, power, aim=(0, 0, 0.25), color=(1, 1, 1)):
     o.data.size, o.data.size_y = size; o.data.energy = power; o.data.color = color
     o.rotation_euler = (Vector(aim) - o.location).to_track_quat('-Z', 'Y').to_euler()
     return o
-light('Key', (-4.6, 0.4, 1.9), (0.6, 4.5), 160 if LIGHT else 300)
-light('Top', (-0.4, -0.6, 5.5), (2.2, 0.18), 90)
+light('Key', (-4.6, 0.4, 1.9), (0.6, 4.5), KEY)
+light('Top', (-0.4, -0.6, 5.5), (2.2, 0.18), TOP)
 light('Kicker', (3.0, 3.2, 1.4), (2.4, 0.3), 260, color=(0.85, 0.9, 1.0))
 
 # ---------- Camera: a long lens, low, shallow focus ----------
-bpy.ops.object.camera_add(location=(0.0, -8.6, 3.4))
+bpy.ops.object.camera_add(location=(0.0, -8.6, CAM_Z))
 cam = bpy.context.object; scene.camera = cam
-cam.data.lens = 85
+cam.data.lens = 112 if SHAPE == 'shard' else 85  # a shard is small: come closer
 target = Vector((0.0, 0.0, 0.18))
 cam.rotation_euler = (target - cam.location).to_track_quat('-Z', 'Y').to_euler()
 cam.data.dof.use_dof = True

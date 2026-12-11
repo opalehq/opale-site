@@ -4,12 +4,13 @@
 // answer, the last known list below is used, so the build never fails and
 // never makes up a version.
 
-import { GITHUB, PRODUCTS, type ProductId } from './family';
+import { GITHUB, SOURCES, type SourceId } from './family';
 
 export type Kind = 'major' | 'minor' | 'patch';
 
 export interface Release {
-  product: ProductId;
+  /** The product or tool it is a release of. */
+  source: SourceId;
   version: string;
   /** The day of publication, YYYY-MM-DD. */
   date: string;
@@ -19,8 +20,12 @@ export interface Release {
   headline: string | null;
 }
 
-/** The releases known when this file was last updated (2026-12-01), newest first. */
-const KNOWN: [ProductId, string, string][] = [
+/** The releases known when this file was last updated (2026-12-11), newest first. */
+const KNOWN: [SourceId, string, string][] = [
+  ['trueflac', '0.1.2', '2026-12-07'],
+  ['trueflac', '0.1.1', '2026-12-05'],
+  ['trueflac', '0.1.0', '2026-12-05'],
+  ['sok', '1.6.1', '2026-12-02'],
   ['fret', '1.0.0', '2026-11-30'],
   ['sok', '1.6.0', '2026-11-28'],
   ['sok', '1.5.0', '2026-10-25'],
@@ -41,8 +46,8 @@ export function kindOf(version: string): Kind {
   return patch ? 'patch' : minor ? 'minor' : 'major';
 }
 
-const repoOf = (id: ProductId) => PRODUCTS.find((p) => p.id === id)!.repo;
-const tagUrl = (id: ProductId, version: string) => `https://github.com/${repoOf(id)}/releases/tag/v${version}`;
+const repoOf = (id: SourceId) => SOURCES.find((s) => s.id === id)!.repo;
+const tagUrl = (id: SourceId, version: string) => `https://github.com/${repoOf(id)}/releases/tag/v${version}`;
 
 /** "## S.O.K 1.6: a new look, …" → "a new look, …". */
 function headlineOf(body: string | null): string | null {
@@ -51,7 +56,7 @@ function headlineOf(body: string | null): string | null {
   return match ? match[1].trim() : null;
 }
 
-async function fromGitHub(id: ProductId): Promise<Release[]> {
+async function fromGitHub(id: SourceId): Promise<Release[]> {
   const res = await fetch(`https://api.github.com/repos/${repoOf(id)}/releases?per_page=100`, { headers: HEADERS });
   if (!res.ok) throw new Error(`GitHub API responded ${res.status} for ${repoOf(id)}`);
   const data: { tag_name: string; published_at: string; draft: boolean; prerelease: boolean; html_url: string; body: string | null }[] =
@@ -60,12 +65,12 @@ async function fromGitHub(id: ProductId): Promise<Release[]> {
     .filter((r) => !r.draft && !r.prerelease)
     .map((r) => {
       const version = r.tag_name.replace(/^v/, '');
-      return { product: id, version, date: r.published_at.slice(0, 10), kind: kindOf(version), url: r.html_url, headline: headlineOf(r.body) };
+      return { source: id, version, date: r.published_at.slice(0, 10), kind: kindOf(version), url: r.html_url, headline: headlineOf(r.body) };
     });
 }
 
 function fallback(): Release[] {
-  return KNOWN.map(([product, version, date]) => ({ product, version, date, kind: kindOf(version), url: tagUrl(product, version), headline: null }));
+  return KNOWN.map(([source, version, date]) => ({ source, version, date, kind: kindOf(version), url: tagUrl(source, version), headline: null }));
 }
 
 let all: Promise<Release[]> | undefined;
@@ -74,7 +79,7 @@ let all: Promise<Release[]> | undefined;
 export function getReleases(): Promise<Release[]> {
   all ??= (async () => {
     try {
-      const lists = await Promise.all(PRODUCTS.map((p) => fromGitHub(p.id)));
+      const lists = await Promise.all(SOURCES.map((s) => fromGitHub(s.id)));
       return lists.flat().sort((a, b) => b.date.localeCompare(a.date) || compareVersions(b.version, a.version));
     } catch (err) {
       console.warn(`[releases] Using the last known list: ${(err as Error).message}`);
@@ -91,15 +96,15 @@ function compareVersions(a: string, b: string): number {
   return 0;
 }
 
-/** The latest version of each product. */
-export async function latestVersions(): Promise<Record<ProductId, string>> {
+/** The latest version of each product and tool. */
+export async function latestVersions(): Promise<Record<SourceId, string>> {
   const releases = await getReleases();
-  const out = {} as Record<ProductId, string>;
-  for (const p of PRODUCTS) out[p.id] = releases.find((r) => r.product === p.id)?.version ?? '—';
+  const out = {} as Record<SourceId, string>;
+  for (const s of SOURCES) out[s.id] = releases.find((r) => r.source === s.id)?.version ?? '—';
   return out;
 }
 
 /** The key of a release in the texts (journal.notes): "sok-1.6.0". */
-export const noteKey = (r: Release) => `${r.product}-${r.version}`;
+export const noteKey = (r: Release) => `${r.source}-${r.version}`;
 
 export { GITHUB };

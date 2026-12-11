@@ -14,6 +14,7 @@ const [carrier, domains, match, slots] = m.plugin.comments;
 const repos = [
   { repo: `${ORG}/S.O.K`, stack: 'Python, Svelte', license: 'MIT', cmd: '<b>uv sync --extra dev</b> &amp;&amp; uv run sok' },
   { repo: `${ORG}/fret`, stack: 'Go, SvelteKit', license: 'AGPL-3.0', cmd: '<b>make dev-api</b> · make dev-web' },
+  { repo: `${ORG}/trueflac`, stack: 'Python', license: 'MIT', cmd: '<b>uv sync</b> &amp;&amp; uv run pytest' },
   { repo: `${ORG}/sok-site`, stack: 'Astro', license: m.repos.site, cmd: '<b>pnpm install</b> &amp;&amp; pnpm dev' },
   { repo: `${ORG}/fret-site`, stack: 'Astro', license: m.repos.site, cmd: '<b>pnpm install</b> &amp;&amp; pnpm dev' },
 ];

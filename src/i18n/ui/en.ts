@@ -138,6 +138,20 @@ const en = {
         ['Languages', '8'],
       ],
     },
+    tools: {
+      tag: 'Tools',
+      title: 'Tools, <span>on their own.</span>',
+      say: 'Pieces made for the programs, published apart for anyone who needs them. Each one is a chip of the stone, with its own color.',
+      kind: 'Python library and command',
+      docs: 'Documentation',
+      license: 'License',
+      trueflac: {
+        say: 'Tells whether a FLAC file was made from an MP3, an AAC, an Opus or a Vorbis file. The engine of the fake FLAC check in S.O.K.',
+        alt: 'A chip of opal with a blue flash, the one of trueflac.',
+        fire: 'Blue fire',
+      },
+      hud: 'Tools',
+    },
     next: {
       tag: '003 · The next fire',
       title: 'One face is still dark. <span>For now.</span>',
@@ -268,7 +282,10 @@ const en = {
     },
     kinds: { major: 'Major', minor: 'New features', patch: 'Fix' },
     notes: {
+      'trueflac-0.1.2': '<b>Faster on Linux</b>, with the same verdicts: four tracks at once take about 8 s instead of 40.',
       'fret-1.0.0': '<b>First public release.</b> Each file travels as a parcel, all the way to your folder.',
+      'trueflac-0.1.1': 'Its page on PyPI shows the logo and working links.',
+      'trueflac-0.1.0': '<b>First release.</b> Tells whether a FLAC was made from an MP3, an AAC, an Opus or a Vorbis file.',
       'sok-1.6.1': '<b>S.O.K joins Opale.</b> New addresses, and on Windows the settings move to your user folder.',
       'sok-1.6.0': '<b>A new look</b> for the app and the server. S.O.K Server converts to MKV, fills in the track languages and writes the title, year and poster into the files.',
       'sok-1.5.0': 'Service keys are <b>encrypted</b>, and new names no longer end with a dot or a space.',
@@ -415,12 +432,12 @@ const en = {
       },
       links: {
         title: 'Outgoing links',
-        text: 'The links to GitHub and to the S.O.K and Fret sites lead to services with their own privacy rules.',
+        text: 'The links to GitHub, to the S.O.K and Fret sites, to the trueflac documentation and to PyPI lead to services with their own privacy rules.',
       },
       property: {
         title: 'Intellectual property',
         paragraphs: [
-          'The code of the programs is published under the licenses stated in each repository (MIT for S.O.K, AGPL-3.0 for Fret). The texts, the 3D renders and the name Opale remain the property of their author.',
+          'The code of the programs is published under the licenses stated in each repository (MIT for S.O.K and trueflac, AGPL-3.0 for Fret). The texts, the 3D renders and the name Opale remain the property of their author.',
           'Fonts: Geist and Geist Mono, under the SIL Open Font License.',
         ],
       },

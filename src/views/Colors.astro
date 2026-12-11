@@ -1,10 +1,11 @@
 ---
-// The colours: each program of the family, its stone, its sheet, how to install it.
+// The colours: each program of the family, its stone, its sheet, how to install it;
+// then the tools, smaller and without a colour of their own.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Render from '../components/Render.astro';
 import { langOf } from '../i18n/config';
 import { t, fill } from '../i18n';
-import { PRODUCTS, host } from '../lib/family';
+import { PRODUCTS, TOOLS, host } from '../lib/family';
 import { latestVersions } from '../lib/releases';
 
 const lang = langOf(Astro.url.pathname);
@@ -54,6 +55,39 @@ const versions = await latestVersions();
       </section>
     );
   })}
+
+  <section class="tools" data-hud={c.tools.hud}>
+    <div class="row6 top">
+      <p class="mono rise">{c.tools.tag}</p>
+      <h2 class="d rise" set:html={c.tools.title} />
+      <p class="muted rise">{c.tools.say}</p>
+    </div>
+    {TOOLS.map((tool) => {
+      const own = c.tools[tool.id];
+      return (
+        <article class="tool" id={tool.id}>
+          <div class="row6">
+            <div class="pic"><Render name={tool.render} alt={own.alt} /></div>
+            <div class="txt rise">
+              <p class="mono"><span class="dot" style={`--c:${tool.color}`}></span>{c.tools.kind} · {own.fire}</p>
+              <h3 class="d">{tool.name}</h3>
+              <p class="say muted">{own.say}</p>
+              <dl class="sheet">
+                <div><dt>{c.version}</dt><dd>{versions[tool.id]}</dd></div>
+                <div><dt>{c.tools.license}</dt><dd>{tool.license}</dd></div>
+              </dl>
+              <p class="cmd" set:html={tool.install} />
+              <div class="acts">
+                <a class="key" href={tool.docs}>{c.tools.docs}</a>
+                <a class="link" href={tool.registry}>PyPI</a>
+                <a class="link" href={`https://github.com/${tool.repo}`}>{text.products.source}</a>
+              </div>
+            </div>
+          </div>
+        </article>
+      );
+    })}
+  </section>
 
   <section class="next" data-hud={c.next.hud}>
     <div class="row6">
@@ -117,6 +151,22 @@ const versions = await latestVersions();
   .cmd b { color: var(--ink); font-weight: 400; }
   .prod .acts { display: flex; gap: 28px; align-items: center; flex-wrap: wrap; }
 
+  /* The tools: the sheet on the left, the chip in the tool's colour large on the right,
+     cut by the edge of the window. Shorter than a product. */
+  .tools { position: relative; padding: 12vh 0 10vh; border-top: 1px solid var(--line-strong); overflow: hidden; }
+  .tools .top { row-gap: 22px; }
+  .tools .top > * { grid-column: 1 / span 3; }
+  .tools .top h2 { font-size: clamp(40px, 4.4vw, 78px); }
+  .tools .top h2 span { color: var(--muted); }
+  .tools .top .muted { max-width: 38ch; }
+  .tool { position: relative; padding-top: 7vh; }
+  .tool .pic { position: absolute; right: -16vw; top: 50%; width: 62vw; translate: 0 -50%; padding: 0; pointer-events: none; }
+  .tool .txt { grid-column: 1 / span 3; position: relative; display: grid; gap: 22px; justify-items: start; }
+  .tool h3 { font-size: clamp(52px, 5.6vw, 100px); }
+  .tool .say { font-size: 17px; line-height: 1.5; max-width: 36ch; }
+  .tool .sheet, .tool .cmd { justify-self: stretch; }
+  .tool .acts { display: flex; gap: 28px; align-items: center; flex-wrap: wrap; }
+
   .next { min-height: 80vh; display: grid; align-items: center; }
   .next .pic { grid-column: 2 / span 2; }
   .next .pic img { filter: brightness(0.32) contrast(1.1); }
@@ -140,7 +190,12 @@ const versions = await latestVersions();
     .c-hero h1 { font-size: clamp(48px, 14vw, 96px); }
     .c-hero .lead { width: auto; right: calc(var(--gut) + 12px); }
     .prod { min-height: 0; }
-    .prod .pic, .prod.flip .pic, .prod .txt, .prod.flip .txt, .next .pic, .next .txt { grid-column: 1 / -1; grid-row: auto; }
+    .prod .pic, .prod.flip .pic, .prod .txt, .prod.flip .txt, 
+    .next .pic, .next .txt { grid-column: 1 / -1; grid-row: auto; }
+    .tools .top > *, .tool .txt { grid-column: 1 / -1; }
+    /* On a phone the chip comes before the sheet, still cut by the right edge. */
+    .tool { padding-top: 2vh; }
+    .tool .pic { position: static; grid-column: 1 / -1; width: 150%; translate: none; margin: -12% 0 -8% -6%; }
     .prod .txt { margin-top: 24px; }
     .tr { grid-template-columns: 1fr 1fr; row-gap: 4px; }
     .tr.h { display: none; }

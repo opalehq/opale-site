@@ -138,6 +138,20 @@ const it: Dict = {
         ['Lingue', '8'],
       ],
     },
+    tools: {
+      tag: 'Gli strumenti',
+      title: 'Strumenti, <span>a parte.</span>',
+      say: 'Pezzi nati per i programmi e pubblicati a parte per chi ne ha bisogno. Ognuno è una scheggia della pietra, con il suo colore.',
+      kind: 'Libreria Python e comando',
+      docs: 'Documentazione',
+      license: 'Licenza',
+      trueflac: {
+        say: 'Dice se un file FLAC è stato ricavato da un MP3, un AAC, un Opus o un Vorbis. Il motore del rilevamento dei falsi FLAC di S.O.K.',
+        alt: 'Una scheggia di opale dai riflessi blu, quella di trueflac.',
+        fire: 'Fuoco blu',
+      },
+      hud: 'Gli strumenti',
+    },
     next: {
       tag: '003 · Il prossimo fuoco',
       title: 'Una faccia resta scura. <span>Per ora.</span>',
@@ -266,7 +280,10 @@ const it: Dict = {
     },
     kinds: { major: 'Principale', minor: 'Novità', patch: 'Correzione' },
     notes: {
+      'trueflac-0.1.2': '<b>Più veloce su Linux</b>, con gli stessi verdetti: quattro brani insieme richiedono circa 8 s invece di 40.',
       'fret-1.0.0': '<b>Prima versione pubblica.</b> Ogni file viaggia come un pacco, fino alla Sua cartella.',
+      'trueflac-0.1.1': 'La sua pagina su PyPI mostra il logo e link funzionanti.',
+      'trueflac-0.1.0': '<b>Prima versione.</b> Dice se un FLAC è stato ricavato da un MP3, un AAC, un Opus o un Vorbis.',
       'sok-1.6.1': '<b>S.O.K entra in Opale.</b> Nuovi indirizzi, e su Windows le impostazioni passano nella Sua cartella utente.',
       'sok-1.6.0': '<b>Un nuovo aspetto</b> per l’app e per il server. S.O.K Server converte in MKV, compila le lingue delle tracce e scrive titolo, anno e locandina nei file.',
       'sok-1.5.0': 'Le chiavi dei servizi sono <b>cifrate</b>, e i nuovi nomi non finiscono più con un punto o uno spazio.',
@@ -413,12 +430,12 @@ const it: Dict = {
       },
       links: {
         title: 'Link esterni',
-        text: 'I link verso GitHub e verso i siti di S.O.K e di Fret portano a servizi con le loro regole sulla privacy.',
+        text: 'I link verso GitHub, verso i siti di S.O.K e di Fret, verso la documentazione di trueflac e verso PyPI portano a servizi con le loro regole sulla privacy.',
       },
       property: {
         title: 'Proprietà intellettuale',
         paragraphs: [
-          'Il codice dei programmi è pubblicato con le licenze indicate in ogni repository (MIT per S.O.K, AGPL-3.0 per Fret). I testi, i render 3D e il nome Opale restano proprietà del loro autore.',
+          'Il codice dei programmi è pubblicato con le licenze indicate in ogni repository (MIT per S.O.K e trueflac, AGPL-3.0 per Fret). I testi, i render 3D e il nome Opale restano proprietà del loro autore.',
           'Caratteri: Geist e Geist Mono, con licenza SIL Open Font License.',
         ],
       },

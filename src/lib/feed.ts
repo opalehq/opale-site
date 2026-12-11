@@ -1,7 +1,7 @@
 // The journal as an RSS 2.0 feed: one item per release, newest first.
 import { LOCALES, localize, type Lang } from '../i18n/config';
 import { t } from '../i18n';
-import { product } from './family';
+import { source } from './family';
 import { getReleases, noteKey } from './releases';
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -13,12 +13,12 @@ export async function journalFeed(lang: Lang, site: URL): Promise<Response> {
   const page = new URL(localize('/journal', lang), site).href;
   const self = new URL(localize('/journal.xml', lang), site).href;
   const items = releases.map((r) => {
-    const name = `${product(r.product).name} ${r.version}`;
+    const name = `${source(r.source).name} ${r.version}`;
     const note = plain(text.notes[noteKey(r)] ?? r.headline ?? '');
     return `    <item>
       <title>${esc(name)}</title>
       <link>${esc(r.url)}</link>
-      <guid isPermaLink="false">${esc(`${r.product}-${r.version}`)}</guid>
+      <guid isPermaLink="false">${esc(noteKey(r))}</guid>
       <pubDate>${new Date(`${r.date}T12:00:00Z`).toUTCString()}</pubDate>
       <category>${esc(text.kinds[r.kind])}</category>
       <description>${esc(note)}</description>

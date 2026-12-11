@@ -6,14 +6,16 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Render from '../components/Render.astro';
 import { LOCALES, langOf, localize } from '../i18n/config';
 import { t, fill } from '../i18n';
-import { PRODUCTS, product } from '../lib/family';
+import { SOURCES, isProduct, product, source, type ProductId } from '../lib/family';
 import { getReleases, noteKey, type Release } from '../lib/releases';
 
 const lang = langOf(Astro.url.pathname);
 const text = t(lang);
 const j = text.journal;
 const releases = await getReleases();
-const latest = releases[0];
+// The ruler and the list show every release; the front page shows the latest
+// release of a product (a tool has a chip, not a stone, and stays out of the front).
+const latest = releases.find((r): r is Release & { source: ProductId } => isProduct(r.source))!;
 
 const day = (iso: string) => new Date(`${iso}T12:00:00Z`);
 const date = new Intl.DateTimeFormat(LOCALES[lang], { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
@@ -21,7 +23,7 @@ const month = new Intl.DateTimeFormat(LOCALES[lang], { month: 'long', timeZone: 
 const monthShort = new Intl.DateTimeFormat(LOCALES[lang], { month: 'short', timeZone: 'UTC' });
 
 // The year of the ruler: the year of the latest release.
-const year = Number(latest.date.slice(0, 4));
+const year = Number(releases[0].date.slice(0, 4));
 const ofYear = releases.filter((r) => r.date.startsWith(String(year)));
 const count = ofYear.length;
 const countWord = j.numbers[count] ?? String(count);
@@ -59,11 +61,11 @@ const todayX = today.getUTCFullYear() === year ? ((today.getTime() - start) / sp
 
 const note = (r: Release) => j.notes[noteKey(r)] ?? r.headline ?? '';
 const featured = j.featured[noteKey(latest)];
-const latestProduct = product(latest.product);
+const latestProduct = product(latest.source);
 const short = latest.version.replace(/\.0$/, '');
 const feedPath = localize('/journal.xml', lang);
 const feedUrl = new URL(feedPath, Astro.site).host + feedPath;
-const counts = Object.fromEntries(PRODUCTS.map((p) => [p.id, releases.filter((r) => r.product === p.id).length]));
+const counts = Object.fromEntries(SOURCES.map((s) => [s.id, releases.filter((r) => r.source === s.id).length]));
 ---
 
 <BaseLayout title={j.title} description={j.description} page="/journal" ticks={String(year)} hud={text.chrome.journal}>
@@ -75,7 +77,7 @@ const counts = Object.fromEntries(PRODUCTS.map((p) => [p.id, releases.filter((r)
     <div class="ruler" role="img" aria-label={fill(j.ruler, { year })}>
       {months.map((m) => <span class="m" style={`left:${m.left.toFixed(2)}%`}><span>{m.label}</span></span>)}
       {marks.map(({ r, x, near, h }) => (
-        <span class="r" style={`left:${x.toFixed(2)}%;color:${product(r.product).color};z-index:${20 - near}`}><em>{r.version}</em><b></b><i style={`height:${h}px`}></i></span>
+        <span class="r" style={`left:${x.toFixed(2)}%;color:${source(r.source).color};z-index:${20 - near}`}><em>{r.version}</em><b></b><i style={`height:${h}px`}></i></span>
       ))}
       {todayX !== null && <span class="now" style={`left:${todayX.toFixed(2)}%`}>{j.today}</span>}
     </div>
@@ -83,7 +85,7 @@ const counts = Object.fromEntries(PRODUCTS.map((p) => [p.id, releases.filter((r)
 
   <section class="latest" data-hud={fill(j.latest.hud, { date: date.format(day(latest.date)) })}>
     <div class="row6">
-      <div class="pic"><Render name={latestProduct.render} alt={text.products[latest.product].alt} /></div>
+      <div class="pic"><Render name={latestProduct.render} alt={text.products[latestProduct.id].alt} /></div>
       <div class="txt rise">
         <p class="mono"><span class="dot" style={`--c:${latestProduct.color}`}></span>{fill(j.latest.tag, { date: date.format(day(latest.date)) })}</p>
         {featured ? (
@@ -110,16 +112,16 @@ const counts = Object.fromEntries(PRODUCTS.map((p) => [p.id, releases.filter((r)
     <h2 class="d rise" set:html={j.all.title} />
     <div class="filters" role="group" aria-label={j.all.filter}>
       <button type="button" aria-pressed="true" data-f="all">{j.all.every}<sup>{releases.length}</sup></button>
-      {PRODUCTS.map((p) => <button type="button" aria-pressed="false" data-f={p.id}>{p.name}<sup>{counts[p.id]}</sup></button>)}
+      {SOURCES.map((s) => <button type="button" aria-pressed="false" data-f={s.id}>{s.name}<sup>{counts[s.id]}</sup></button>)}
     </div>
     <div class="list">
       {releases.map((r) => (
-        <article class={`rel ${r.kind}`} data-p={r.product}>
+        <article class={`rel ${r.kind}`} data-p={r.source}>
           <time class="when" datetime={r.date}>{date.format(day(r.date))}</time>
-          <span class="who"><span class="dot" style={`--c:${product(r.product).color}`}></span>{product(r.product).name}</span>
+          <span class="who"><span class="dot" style={`--c:${source(r.source).color}`}></span>{source(r.source).name}</span>
           <h3 class="v">{r.version}</h3>
           <p class="what" set:html={note(r)} />
-          <span class="kind"><span class="mono">{j.kinds[r.kind]}</span><a class="link" href={r.url} aria-label={`${j.all.notes}, ${product(r.product).name} ${r.version}`}>{j.all.notes}</a></span>
+          <span class="kind"><span class="mono">{j.kinds[r.kind]}</span><a class="link" href={r.url} aria-label={`${j.all.notes}, ${source(r.source).name} ${r.version}`}>{j.all.notes}</a></span>
         </article>
       ))}
     </div>

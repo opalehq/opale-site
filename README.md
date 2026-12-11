@@ -23,12 +23,18 @@ pnpm check:i18n   # every language has every text of English
 - **Texts.** `src/i18n/ui/en.ts` is the reference; each language has the same keys. A language goes live once its file
   is complete: add it to `LANGUAGES` in `src/i18n/config.ts`, to the sitemap in `astro.config.mjs` and to the
   redirects in `vercel.json`.
+- **Products and tools.** `src/lib/family.ts` holds the family. `PRODUCTS` are the homelab programs: each has a
+  number, a colour and a stone, a section and a row in the table of the colours page, and a place on the home page.
+  `TOOLS` are smaller programs published on their own, such as trueflac: each has a colour and a chip of the stone,
+  and a short sheet in the tools section of the colours page. `SOURCES` lists both, for the journal.
 - **Releases.** The journal, its RSS feed (`/journal.xml`) and the versions on the pages are read from the GitHub
-  releases of each program at build time (`src/lib/releases.ts`). Without network, the last known list is used. A
+  releases of each product and tool at build time (`src/lib/releases.ts`). The front of the journal always shows the
+  latest release of a product. Without network, the last known list is used. A
   `GITHUB_TOKEN` in the environment lifts the API limit. The short note of each release is written in the language
   files (`journal.notes`); a release without one shows the first line of its GitHub summary.
 - **Renders.** The stones are rendered with Blender (`3d/`, see `3d/RENDU.md`). The stills are in `public/img/`, lit
-  twice: `<name>.webp` for the dark theme, `<name>-light.webp` for the light one. The image sequences of the home page
+  twice: `<name>.webp` for the dark theme, `<name>-light.webp` for the light one. A tool's chip is the same stone
+  broken (`opale.py --shape shard`): its own `--seed` gives its break, its own `--palette` its colour. The image sequences of the home page
   go to `public/img/seq/<name>/`; the page plays a sequence as soon as all its frames are there, and keeps the stills
   until then.
 - **Languages and privacy.** No cookie: a visitor whose browser asks for French and who arrives from another site goes
