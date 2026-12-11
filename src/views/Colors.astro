@@ -68,7 +68,7 @@ const versions = await latestVersions();
 
   <section class="all" data-hud={c.all.hud}>
     <h2 class="d rise">{c.all.title}</h2>
-    <div class="table rise" role="table" aria-label={c.all.label}>
+    <div class="roster rise" role="table" aria-label={c.all.label}>
       <div class="tr h mono" role="row">{c.all.heads.map((head) => <span role="columnheader">{head}</span>)}</div>
       {PRODUCTS.map((p) => (
         <div class="tr" role="row">
@@ -128,7 +128,7 @@ const versions = await latestVersions();
   /* All of them, in one calm table. */
   .all { padding: 14vh 0 18vh; }
   .all h2 { font-size: clamp(40px, 4.6vw, 80px); margin: 0 calc(var(--gut) + 12px) 6vh; }
-  .table { margin-inline: var(--gut); border-top: 1px solid var(--line-strong); }
+  .roster { margin-inline: var(--gut); border-top: 1px solid var(--line-strong); }
   .tr { display: grid; grid-template-columns: repeat(var(--cols), 1fr); border-bottom: 1px solid var(--line); padding: 18px 0; align-items: baseline; }
   .tr > * { padding-inline: 12px; min-width: 0; overflow-wrap: anywhere; }
   .tr.h { padding: 12px 0; }
