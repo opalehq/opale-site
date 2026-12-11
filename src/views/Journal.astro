@@ -41,13 +41,18 @@ const months = Array.from({ length: 12 }, (_, i) => ({
   left: ((Date.UTC(year, i, 1) - start) / span) * 100,
   label: monthShort.format(new Date(Date.UTC(year, i, 15))).replace('.', ''),
 }));
-// Releases close in time stack up, so their versions stay readable.
-const placed: number[] = [];
+// Releases close in time stack up, so their versions stay readable: each step is as tall
+// as a label and its dot, and a lower label is drawn over the taller stems behind it.
+// A major release stands a little taller; a release near others stands one step above the
+// tallest of them.
+const placed: { x: number; h: number }[] = [];
 const marks = ofYear.slice().reverse().map((r) => {
   const x = at(r.date);
-  const near = placed.filter((p) => Math.abs(p - x) < 2.6).length;
-  placed.push(x);
-  return { r, x, h: 34 + near * 26 + (r.kind === 'major' ? 12 : 0) };
+  const below = placed.filter((p) => Math.abs(p.x - x) < 2.6);
+  const own = 34 + (r.kind === 'major' ? 12 : 0);
+  const h = below.length ? Math.max(own, Math.max(...below.map((p) => p.h)) + 32) : own;
+  placed.push({ x, h });
+  return { r, x, near: below.length, h };
 });
 const today = new Date();
 const todayX = today.getUTCFullYear() === year ? ((today.getTime() - start) / span) * 100 : null;
@@ -69,8 +74,8 @@ const counts = Object.fromEntries(PRODUCTS.map((p) => [p.id, releases.filter((r)
     </div>
     <div class="ruler" role="img" aria-label={fill(j.ruler, { year })}>
       {months.map((m) => <span class="m" style={`left:${m.left.toFixed(2)}%`}><span>{m.label}</span></span>)}
-      {marks.map(({ r, x, h }) => (
-        <span class="r" style={`left:${x.toFixed(2)}%;color:${product(r.product).color}`}><em>{r.version}</em><b></b><i style={`height:${h}px`}></i></span>
+      {marks.map(({ r, x, near, h }) => (
+        <span class="r" style={`left:${x.toFixed(2)}%;color:${product(r.product).color};z-index:${20 - near}`}><em>{r.version}</em><b></b><i style={`height:${h}px`}></i></span>
       ))}
       {todayX !== null && <span class="now" style={`left:${todayX.toFixed(2)}%`}>{j.today}</span>}
     </div>
@@ -142,7 +147,7 @@ const counts = Object.fromEntries(PRODUCTS.map((p) => [p.id, releases.filter((r)
   .ruler .r { position: absolute; bottom: 0; display: grid; justify-items: center; translate: -50% 0; }
   .ruler .r i { width: 1px; background: currentColor; }
   .ruler .r b { width: 9px; height: 9px; border-radius: 50%; background: currentColor; margin-bottom: 4px; }
-  .ruler .r em { font: 400 11px/1 var(--mono); font-style: normal; color: var(--ink); margin-bottom: 6px; white-space: nowrap; }
+  .ruler .r em { font: 400 11px/1 var(--mono); font-style: normal; color: var(--ink); margin-bottom: 6px; white-space: nowrap; padding: 1px 3px; background: var(--bg); }
   .ruler .now { position: absolute; bottom: -34px; translate: -50% 0; font: 400 11px/1 var(--mono); color: var(--faint); text-transform: uppercase; white-space: nowrap; }
   .ruler .now::before { content: ""; position: absolute; left: 50%; bottom: 18px; height: 26px; border-left: 1px dashed var(--line-strong); }
 
