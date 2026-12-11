@@ -5,7 +5,7 @@ Les séquences du site Opale sont rendues avec Blender par `render-sequences.sh`
 ## Lancer
 
 ```sh
-cd ~/Documents/dev/S.O.K/sokteam-site/3d
+cd ~/Documents/dev/Opale/opale-site/3d
 ./render-sequences.sh tourne          # une séquence
 ./render-sequences.sh                 # tout, thème sombre
 ./render-sequences.sh all --light     # tout, thème clair
