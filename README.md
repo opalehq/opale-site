@@ -38,6 +38,7 @@ pnpm check:i18n   # every language has every text of English
   twice: `<name>.webp` for the dark theme, `<name>-light.webp` for the light one. A tool's chip is the same stone
   broken (`opale.py --shape shard`): its own `--seed` gives its break, its own `--palette` its colour. The image sequences of the home page
   go to `public/img/seq/<name>/`; the page plays a sequence as soon as all its frames are there, and keeps the stills
-  until then.
+  until then. The silica, which fills the screen, also has 2880 px frames in `public/img/seq/silice-large/`
+  (`render-sequences.sh silice --large`), used where the canvas shows wider than 1600 device pixels.
 - **Languages and privacy.** No cookie: a visitor whose browser asks for French and who arrives from another site goes
   to `/fr` (`vercel.json`); the language links of the site are never overridden.

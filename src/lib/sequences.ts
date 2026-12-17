@@ -11,6 +11,9 @@ export interface Sequence {
   dark: string;
   /** The folder lit for the light theme, when it exists. */
   light: string | null;
+  /** The same frames 2880 px wide, for a screen where the sequence shows wider than the
+   *  1280 px frames (only the silica, which fills the screen), when they exist. */
+  large: string | null;
   count: number;
 }
 
@@ -25,5 +28,6 @@ function complete(folder: string, count: number): boolean {
 export function sequence(name: SequenceName): Sequence | null {
   const count = SEQUENCES[name];
   if (!complete(name, count)) return null;
-  return { dark: `/img/seq/${name}`, light: complete(`${name}-light`, count) ? `/img/seq/${name}-light` : null, count };
+  const folder = (suffix: string) => (complete(`${name}${suffix}`, count) ? `/img/seq/${name}${suffix}` : null);
+  return { dark: `/img/seq/${name}`, light: folder('-light'), large: folder('-large'), count };
 }

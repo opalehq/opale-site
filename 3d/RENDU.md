@@ -23,6 +23,20 @@ Conseil pour une nuit : commencer par `tourne`, la plus importante pour le site.
 
 Total : ≈ 7 h 30 en thème sombre, ≈ 4 h de plus en thème clair (`--light`). La silice n'a pas de version claire.
 
+## La silice en grand (écrans larges)
+
+La silice remplit tout l'écran : sur un grand écran (2560, ultra wide) ou un Mac Retina, ses images de 1280 px sont
+agrandies et floues. Une version en 2880x1800 les remplace là-bas, et seulement là (les téléphones et les écrans
+ordinaires gardent les images actuelles) :
+
+```sh
+./render-sequences.sh silice --large
+```
+
+- **Durée** : ≈ 9 min par image, ≈ 13 h 20 pour les 90 (deux nuits ; Ctrl+C puis relancer pour reprendre).
+- **Résultat** : `sequences/silice-large/` (≈ 7 Mo par PNG, ≈ 660 Mo en tout, à supprimer une fois converti), puis
+  `../public/img/seq/silice-large/` en WebP (≈ 20 Mo). Le site s'en sert dès que les 90 images sont là.
+
 ## Bon à savoir
 
 - **Reprise** : Ctrl+C à tout moment, puis relancer la même commande. Les images déjà faites sont gardées.
