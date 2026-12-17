@@ -123,9 +123,9 @@ const versions = await latestVersions();
 </BaseLayout>
 
 <style is:global>
-  /* Hero: the count, set in type, the stone cropped at the edge. */
-  .c-hero { position: relative; height: 100vh; min-height: 680px; overflow: hidden; }
-  .c-hero .stone { position: absolute; right: -10vw; top: 6vh; width: min(62vw, 980px); }
+  /* Hero: the count, set in type, the stone cropped at the edge of the page (the window, up to --max). */
+  .c-hero { position: relative; height: 100vh; min-height: 680px; overflow: hidden; clip-path: inset(0 var(--edge)); }
+  .c-hero .stone { position: absolute; right: calc(var(--edge) - var(--page) * 0.1); top: 6vh; width: min(var(--page) * 0.62, 980px); }
   .c-hero h1 { position: absolute; left: var(--gut); right: var(--gut); bottom: 10vh; font-size: clamp(60px, 10.4vw, 190px); }
   .c-hero h1 .b { --at: 1; }
   .c-hero h1 .m { color: var(--muted); }
@@ -152,15 +152,15 @@ const versions = await latestVersions();
   .prod .acts { display: flex; gap: 28px; align-items: center; flex-wrap: wrap; }
 
   /* The tools: the sheet on the left, the chip in the tool's colour large on the right,
-     cut by the edge of the window. Shorter than a product. */
-  .tools { position: relative; padding: 12vh 0 10vh; border-top: 1px solid var(--line-strong); overflow: hidden; }
+     cut by the edge of the page (the window, up to --max). Shorter than a product. */
+  .tools { position: relative; padding: 12vh 0 10vh; border-top: 1px solid var(--line-strong); overflow: hidden; clip-path: inset(0 var(--edge)); }
   .tools .top { row-gap: 22px; }
   .tools .top > * { grid-column: 1 / span 3; }
   .tools .top h2 { font-size: clamp(40px, 4.4vw, 78px); }
   .tools .top h2 span { color: var(--muted); }
   .tools .top .muted { max-width: 38ch; }
   .tool { position: relative; padding-top: 7vh; }
-  .tool .pic { position: absolute; right: -16vw; top: 50%; width: 62vw; translate: 0 -50%; padding: 0; pointer-events: none; }
+  .tool .pic { position: absolute; right: calc(var(--edge) - var(--page) * 0.16); top: 50%; width: calc(var(--page) * 0.62); translate: 0 -50%; padding: 0; pointer-events: none; }
   .tool .txt { grid-column: 1 / span 3; position: relative; display: grid; gap: 22px; justify-items: start; }
   .tool h3 { font-size: clamp(52px, 5.6vw, 100px); }
   .tool .say { font-size: 17px; line-height: 1.5; max-width: 36ch; }

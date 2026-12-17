@@ -20,6 +20,8 @@ pnpm check:i18n   # every language has every text of English
 - **Pages.** One view per page in `src/views/`, used by `src/pages/<page>.astro` (English, at the root) and
   `src/pages/[lang]/<page>.astro` (the other languages, under `/fr`…). The frame shared by every page (grid, header,
   corners, footer) is `src/layouts/BaseLayout.astro`; the tokens are in `src/styles/global.css`.
+  The page stops growing at 2240px (`--max`) and stays centred; an element set against the edge of the window uses
+  `--page` and `--edge` instead of `vw`, so it follows the page on a wide screen.
 - **Texts.** `src/i18n/ui/en.ts` is the reference; each language has the same keys. A language goes live once its file
   is complete: add it to `LANGUAGES` in `src/i18n/config.ts`, to the sitemap in `astro.config.mjs` and to the
   redirects in `vercel.json`.
