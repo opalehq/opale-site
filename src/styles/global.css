@@ -84,6 +84,12 @@ code, .code { font: 400 13px/1.6 var(--mono); }
 .hud.l { left: calc(var(--gut) + 12px); }
 .hud.r { right: calc(var(--gut) + 12px); text-align: right; }
 body::after { content: ""; position: fixed; left: 0; right: 0; bottom: 0; height: 64px; z-index: 5; pointer-events: none; background: linear-gradient(transparent, var(--bg) 72%); }
+/* The same fade under the top bar, so the page never shows through its words while scrolling. Opaque
+   behind the words, then eased over a long run so the renders reach up to the bar. */
+body::before { content: ""; position: fixed; left: 0; right: 0; top: 0; height: 150px; z-index: 5; pointer-events: none;
+  background: linear-gradient(var(--bg) 44px, color-mix(in srgb, var(--bg) 78%, transparent) 64px,
+    color-mix(in srgb, var(--bg) 50%, transparent) 88px, color-mix(in srgb, var(--bg) 24%, transparent) 114px,
+    color-mix(in srgb, var(--bg) 8%, transparent) 136px, transparent); }
 
 /* Renders fade into the page, so their shadow never shows an edge. */
 .render { display: block; width: 100%; height: auto;
