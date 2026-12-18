@@ -15,12 +15,26 @@ bpy.ops.wm.read_factory_settings(use_empty=True)
 scene = bpy.context.scene
 scene.render.engine = 'CYCLES'
 prefs = bpy.context.preferences.addons['cycles'].preferences
-prefs.compute_device_type = 'METAL'; prefs.refresh_devices()
-for d in prefs.devices: d.use = d.type == 'METAL'
-scene.cycles.device = 'GPU'
+# The graphics card of the machine: Metal on a Mac, OptiX (or else CUDA) on an Nvidia card,
+# the CPU otherwise.
+gpu = None
+for kind in ('METAL', 'OPTIX', 'CUDA'):
+    try:
+        prefs.compute_device_type = kind
+    except TypeError:  # not built for this system
+        continue
+    prefs.refresh_devices()
+    if any(d.type == kind for d in prefs.devices):
+        gpu = kind
+        break
+for d in prefs.devices: d.use = d.type == gpu
+scene.cycles.device = 'GPU' if gpu else 'CPU'
+print('Opale device:', gpu or 'CPU')
 scene.cycles.samples = SAMPLES
 scene.cycles.use_adaptive_sampling = True
 scene.cycles.use_denoising = True
+# The same denoiser on every machine: left on automatic, Blender would pick OptiX on an Nvidia card.
+scene.cycles.denoiser = 'OPENIMAGEDENOISE'
 scene.cycles.max_bounces = 8
 scene.cycles.transmission_bounces = 8
 scene.render.resolution_x, scene.render.resolution_y = RES

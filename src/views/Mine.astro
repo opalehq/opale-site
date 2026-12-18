@@ -130,7 +130,8 @@ const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
   .m-top .lead { grid-column: 5 / span 2; color: var(--muted); padding-bottom: 14px; }
 
   /* 01 · A Fret plugin, shown as the interface it fills. */
-  .plug { padding: 10vh 0 14vh; border-top: 1px solid var(--line-strong); }
+  /* The rule runs to the edge of the page (the window, up to --max). */
+  .plug { padding: 10vh 0 14vh; border-top: 1px solid var(--line-strong); clip-path: inset(0 var(--edge)); }
   .plug .row6 { align-items: start; row-gap: 40px; }
   .plug .txt { grid-column: 1 / span 2; display: grid; gap: 22px; position: sticky; top: 96px; justify-items: start; }
   .plug h2 { font-size: clamp(48px, 5.6vw, 104px); }

@@ -262,7 +262,7 @@ const data = {
   // The story: each chapter reads how far it has been scrolled (0 to 1) and
   // sets its stage. Nothing moves on its own: the scroll is the clock.
   interface Phase { name: string; side: string; no: string; say: string; meta: string; go: string; href: string; hud: string }
-  interface Seq { dark: string; light: string | null; count: number }
+  interface Seq { dark: string; light: string | null; large: string | null; count: number }
   const root = document.getElementById('story')!;
   const data = JSON.parse(root.dataset.texts!) as {
     chapters: Record<string, string>;
@@ -283,7 +283,10 @@ const data = {
 
   // An image sequence drawn on a canvas, frame by frame, loaded when its chapter comes near.
   function player(canvas: HTMLCanvasElement, seq: Seq, cover: boolean) {
-    const base = light && seq.light ? seq.light : seq.dark;
+    // The large frames only where the canvas shows wider than the normal ones (1280 px, with a margin),
+    // so a phone or a laptop never downloads them. The silica has no light version.
+    const wide = canvas.clientWidth * devicePixelRatio > 1600;
+    const base = light && seq.light ? seq.light : wide && seq.large ? seq.large : seq.dark;
     const frames: (HTMLImageElement | null)[] = Array(seq.count).fill(null);
     const ctx = canvas.getContext('2d')!;
     let wanted = 0;

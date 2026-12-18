@@ -20,6 +20,8 @@ pnpm check:i18n   # every language has every text of English
 - **Pages.** One view per page in `src/views/`, used by `src/pages/<page>.astro` (English, at the root) and
   `src/pages/[lang]/<page>.astro` (the other languages, under `/fr`…). The frame shared by every page (grid, header,
   corners, footer) is `src/layouts/BaseLayout.astro`; the tokens are in `src/styles/global.css`.
+  The page stops growing at 2240px (`--max`) and stays centred; an element set against the edge of the window uses
+  `--page` and `--edge` instead of `vw`, so it follows the page on a wide screen.
 - **Texts.** `src/i18n/ui/en.ts` is the reference; each language has the same keys. A language goes live once its file
   is complete: add it to `LANGUAGES` in `src/i18n/config.ts`, to the sitemap in `astro.config.mjs` and to the
   redirects in `vercel.json`.
@@ -36,6 +38,7 @@ pnpm check:i18n   # every language has every text of English
   twice: `<name>.webp` for the dark theme, `<name>-light.webp` for the light one. A tool's chip is the same stone
   broken (`opale.py --shape shard`): its own `--seed` gives its break, its own `--palette` its colour. The image sequences of the home page
   go to `public/img/seq/<name>/`; the page plays a sequence as soon as all its frames are there, and keeps the stills
-  until then.
+  until then. The silica, which fills the screen, also has 2880 px frames in `public/img/seq/silice-large/`
+  (`render-sequences.sh silice --large`), used where the canvas shows wider than 1600 device pixels.
 - **Languages and privacy.** No cookie: a visitor whose browser asks for French and who arrives from another site goes
   to `/fr` (`vercel.json`); the language links of the site are never overridden.

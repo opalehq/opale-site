@@ -6,6 +6,7 @@
 #   ./render-sequences.sh all --light     the same, lit for the light theme
 #   ./render-sequences.sh tourne --preview  small and fast, to check before a long night
 #   ./render-sequences.sh tourne --limit 3  only the first 3 frames (a quick test)
+#   ./render-sequences.sh silice --large    the silica in 2880x1800, for wide screens (silice only)
 #
 # It can be stopped at any time (Ctrl+C) and started again: frames already rendered are kept
 # and skipped. The Mac is kept awake while it runs. Frames go to 3d/sequences/<name>/,
@@ -15,17 +16,25 @@ set -u
 cd "${0:A:h}"
 
 WHAT=${1:-all}; [[ $WHAT == --* ]] && WHAT=all
-LIGHT=""; PREVIEW=0; LIMIT=0
+LIGHT=""; PREVIEW=0; LIMIT=0; LARGE=0
 for ((i = 1; i <= $#; i++)); do
   case ${@[i]} in
     --light) LIGHT="--light" ;;
     --preview) PREVIEW=1 ;;
+    --large) LARGE=1 ;;
     --limit) LIMIT=${@[i+1]} ;;
   esac
 done
 
 if (( PREVIEW )); then RES=640x400; SAMPLES=24; else RES=1600x1000; SAMPLES=112; fi
-SUFFIX=${LIGHT:+-light}; (( PREVIEW )) && SUFFIX="$SUFFIX-preview"
+# The large version fills a wide screen without being stretched: rendered and served at 2880 px.
+WIDTH=1280
+if (( LARGE )); then
+  [[ $WHAT == silice && -z $LIGHT ]] || { echo "--large ne vaut que pour la silice, en thème sombre : ./render-sequences.sh silice --large"; exit 1; }
+  (( PREVIEW )) || RES=2880x1800
+  WIDTH=2880
+fi
+SUFFIX=${LIGHT:+-light}; (( LARGE )) && SUFFIX="$SUFFIX-large"; (( PREVIEW )) && SUFFIX="$SUFFIX-preview"
 
 command -v blender >/dev/null || { echo "Blender est introuvable. Installe-le : brew install --cask blender"; exit 1; }
 
@@ -77,12 +86,13 @@ for NAME in $LIST; do
     LEFT=$(( (SECONDS - START) / DONE * (N - f - 1) ))
     echo "   $((f + 1))/$N  ·  reste environ $(fmt $LEFT)"
   done
-  # Once the full sequence is complete, convert it for the site (1280 px wide: the stone never shows larger).
+  # Once the full sequence is complete, convert it for the site (1280 px wide: the stone never shows
+  # larger; 2880 for the large silica, which fills the screen).
   (( PREVIEW || LIMIT > 0 )) && continue
   if ! command -v cwebp >/dev/null; then echo "   cwebp est introuvable (brew install webp) : conversion à faire plus tard."; continue; fi
   if (( $(ls "$OUT"/*.png 2>/dev/null | wc -l) >= N )); then
     WEB="../public/img/seq/$NAME$SUFFIX"; mkdir -p "$WEB"
-    for p in "$OUT"/*.png; do cwebp -quiet -resize 1280 0 -q 80 -alpha_q 85 "$p" -o "$WEB/${p:t:r}.webp"; done
+    for p in "$OUT"/*.png; do cwebp -quiet -resize $WIDTH 0 -q 80 -alpha_q 85 "$p" -o "$WEB/${p:t:r}.webp"; done
     echo "   converti en WebP dans public/img/seq/$NAME$SUFFIX ($(du -sh "$WEB" | cut -f1))"
   fi
 done
