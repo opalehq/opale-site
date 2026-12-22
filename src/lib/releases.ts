@@ -4,6 +4,8 @@
 // answer, the last known list below is used, so the build never fails and
 // never makes up a version.
 
+import { t } from '../i18n';
+import { DEFAULT_LANG, type Lang } from '../i18n/config';
 import { GITHUB, SOURCES, type SourceId } from './family';
 
 export type Kind = 'major' | 'minor' | 'patch';
@@ -110,5 +112,11 @@ export async function latestVersions(): Promise<Record<SourceId, string>> {
 
 /** The key of a release in the texts (journal.notes): "sok-1.6.0". */
 export const noteKey = (r: Release) => `${r.source}-${r.version}`;
+
+/** The note of a release in a language. Without one, English shows the headline of GitHub and the
+ * other languages show nothing: a translated page never shows an English text. */
+export function noteOf(r: Release, lang: Lang): string {
+  return t(lang).journal.notes[noteKey(r)] ?? (lang === DEFAULT_LANG ? r.headline : null) ?? '';
+}
 
 export { GITHUB };
