@@ -261,6 +261,15 @@ const it: Dict = {
       hud: 'Ultima versione · <b>{date}</b>',
     },
     featured: {
+      'fret-1.1.0': {
+        title: 'Fret 1.1. <span>In ordine.</span>',
+        lead: 'Il magazzino si organizza. Le spedizioni si sistemano da sole nella cartella giusta, e Fret La avvisa quando sono concluse. Nulla cambia finché non lo configura.',
+        points: [
+          '<b>Corsie</b>: cartelle con regole, per estensione, vettore o parola nel nome.',
+          '<b>Un messaggio per spedizione</b>, tramite ntfy o un webhook, quando tutto è consegnato ed estratto.',
+          'Statistiche per vettore e per spedizioniere, e un registro che può ripulirsi da solo.',
+        ],
+      },
       'fret-1.0.0': {
         title: 'Fret 1.0. <span>La prima.</span>',
         lead: 'La prima versione pubblica di Fret. Incolli dei link: ogni file diventa un pacco, con la sua etichetta e il suo numero di tracciamento, e arriva nella Sua cartella.',
@@ -280,6 +289,10 @@ const it: Dict = {
     },
     kinds: { major: 'Principale', minor: 'Novità', patch: 'Correzione' },
     notes: {
+      'fret-1.1.0': '<b>Il magazzino si organizza</b>: corsie per ordinare le spedizioni, una notifica all’arrivo e statistiche.',
+      'fret-1.0.1': '<b>Riprese più sicure</b>: un’interruzione non rischia più di danneggiare un file.',
+      'trueflac-0.2.0': '<b>La vera risoluzione</b>: riconosce un CD spacciato per «hi-res». E più veloce sulle macchine piccole.',
+      'sok-1.7.0': '<b>La Sua mediateca, controllata</b>: episodi mancanti, duplicati, nomi da correggere. Fumetti e manga hanno la loro cartella, e una versione migliore può sostituire quella vecchia.',
       'trueflac-0.1.2': '<b>Più veloce su Linux</b>, con gli stessi verdetti: quattro brani insieme richiedono circa 8 s invece di 40.',
       'fret-1.0.0': '<b>Prima versione pubblica.</b> Ogni file viaggia come un pacco, fino alla Sua cartella.',
       'trueflac-0.1.1': 'La sua pagina su PyPI mostra il logo e link funzionanti.',

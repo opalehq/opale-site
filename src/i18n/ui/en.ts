@@ -263,6 +263,15 @@ const en = {
       hud: 'Latest release · <b>{date}</b>',
     },
     featured: {
+      'fret-1.1.0': {
+        title: 'Fret 1.1. <span>In order.</span>',
+        lead: 'The warehouse gets organised. Shipments sort themselves into the right folder, and Fret tells you when they are over. Nothing changes until you set it up.',
+        points: [
+          '<b>Aisles</b>: folders with rules, by extension, carrier or a word in the name.',
+          '<b>One message per shipment</b>, through ntfy or a webhook, once everything is delivered and unpacked.',
+          'Statistics by carrier and by forwarder, and a register that can clean itself up.',
+        ],
+      },
       'fret-1.0.0': {
         title: 'Fret 1.0. <span>The first.</span>',
         lead: 'The first public release of Fret. Paste links: each file becomes a parcel, with its label and tracking number, and arrives in your folder.',
@@ -282,6 +291,10 @@ const en = {
     },
     kinds: { major: 'Major', minor: 'New features', patch: 'Fix' },
     notes: {
+      'fret-1.1.0': '<b>The warehouse gets organised</b>: aisles to sort the shipments, a notification on arrival, and statistics.',
+      'fret-1.0.1': '<b>Safer resumes</b>: a cut no longer risks damaging a file.',
+      'trueflac-0.2.0': '<b>The real resolution</b>: spots a CD passed off as “hi-res”. And faster on small machines.',
+      'sok-1.7.0': '<b>Your library, checked</b>: missing episodes, duplicates, names to fix. Comics and manga get their own folder, and a better version can replace the old one.',
       'trueflac-0.1.2': '<b>Faster on Linux</b>, with the same verdicts: four tracks at once take about 8 s instead of 40.',
       'fret-1.0.0': '<b>First public release.</b> Each file travels as a parcel, all the way to your folder.',
       'trueflac-0.1.1': 'Its page on PyPI shows the logo and working links.',

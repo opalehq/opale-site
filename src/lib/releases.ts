@@ -20,8 +20,12 @@ export interface Release {
   headline: string | null;
 }
 
-/** The releases known when this file was last updated (2026-12-11), newest first. */
+/** The releases known when this file was last updated (2026-12-22), newest first. */
 const KNOWN: [SourceId, string, string][] = [
+  ['fret', '1.1.0', '2026-12-22'],
+  ['fret', '1.0.1', '2026-12-21'],
+  ['trueflac', '0.2.0', '2026-12-20'],
+  ['sok', '1.7.0', '2026-12-12'],
   ['trueflac', '0.1.2', '2026-12-07'],
   ['trueflac', '0.1.1', '2026-12-05'],
   ['trueflac', '0.1.0', '2026-12-05'],

@@ -261,6 +261,15 @@ const pl: Dict = {
       hud: 'Najnowsza wersja · <b>{date}</b>',
     },
     featured: {
+      'fret-1.1.0': {
+        title: 'Fret 1.1. <span>Porządek.</span>',
+        lead: 'Porządek w magazynie. Przesyłki same trafiają do właściwego folderu, a Fret powiadamia, gdy się zakończą. Nic się nie zmienia, dopóki nie zostanie to ustawione.',
+        points: [
+          '<b>Alejki</b>: foldery z regułami, według rozszerzenia, przewoźnika lub słowa w nazwie.',
+          '<b>Jedna wiadomość na przesyłkę</b>, przez ntfy lub webhook, gdy wszystko jest doręczone i rozpakowane.',
+          'Statystyki według przewoźnika i spedytora oraz rejestr, który może czyścić się sam.',
+        ],
+      },
       'fret-1.0.0': {
         title: 'Fret 1.0. <span>Pierwsza.</span>',
         lead: 'Pierwsza publiczna wersja Fret. Wystarczy wkleić linki: każdy plik staje się paczką, z etykietą i numerem przesyłki, i trafia do Państwa folderu.',
@@ -280,6 +289,10 @@ const pl: Dict = {
     },
     kinds: { major: 'Główna', minor: 'Nowości', patch: 'Poprawka' },
     notes: {
+      'fret-1.1.0': '<b>Porządek w magazynie</b>: alejki do sortowania przesyłek, powiadomienie po dostarczeniu i statystyki.',
+      'fret-1.0.1': '<b>Bezpieczniejsze wznawianie</b>: przerwanie nie grozi już uszkodzeniem pliku.',
+      'trueflac-0.2.0': '<b>Prawdziwa rozdzielczość</b>: wykrywa płytę CD udającą „hi-res”. I szybciej na małych komputerach.',
+      'sok-1.7.0': '<b>Biblioteka multimediów pod kontrolą</b>: brakujące odcinki, duplikaty, nazwy do poprawienia. Komiksy i manga mają własny folder, a lepsza wersja może zastąpić starą.',
       'trueflac-0.1.2': '<b>Szybciej w systemie Linux</b>, z tymi samymi werdyktami: cztery utwory naraz zajmują około 8 s zamiast 40.',
       'fret-1.0.0': '<b>Pierwsza publiczna wersja.</b> Każdy plik podróżuje jak paczka, aż do Państwa folderu.',
       'trueflac-0.1.1': 'Jego strona w PyPI pokazuje logo i działające linki.',

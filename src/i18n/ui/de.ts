@@ -261,6 +261,15 @@ const de: Dict = {
       hud: 'Neueste Version · <b>{date}</b>',
     },
     featured: {
+      'fret-1.1.0': {
+        title: 'Fret 1.1. <span>Aufgeräumt.</span>',
+        lead: 'Das Lager bekommt Ordnung. Sendungen ordnen sich selbst in den richtigen Ordner ein, und Fret meldet sich, wenn sie abgeschlossen sind. Nichts ändert sich, solange Sie es nicht einrichten.',
+        points: [
+          '<b>Gänge</b>: Ordner mit Regeln, nach Endung, Transporteur oder einem Wort im Namen.',
+          '<b>Eine Nachricht pro Sendung</b>, über ntfy oder einen Webhook, sobald alles zugestellt und entpackt ist.',
+          'Statistiken nach Transporteur und Spediteur, und ein Register, das sich selbst aufräumen kann.',
+        ],
+      },
       'fret-1.0.0': {
         title: 'Fret 1.0. <span>Die erste.</span>',
         lead: 'Die erste öffentliche Version von Fret. Fügen Sie Links ein: Jede Datei wird zu einem Paket, mit Etikett und Sendungsnummer, und kommt in Ihrem Ordner an.',
@@ -280,6 +289,10 @@ const de: Dict = {
     },
     kinds: { major: 'Hauptversion', minor: 'Neuerungen', patch: 'Korrektur' },
     notes: {
+      'fret-1.1.0': '<b>Das Lager bekommt Ordnung</b>: Gänge zum Sortieren der Sendungen, eine Benachrichtigung bei der Ankunft und Statistiken.',
+      'fret-1.0.1': '<b>Sichereres Fortsetzen</b>: Ein Abbruch kann keine Datei mehr beschädigen.',
+      'trueflac-0.2.0': '<b>Die echte Auflösung</b>: erkennt eine CD, die als „Hi-Res“ ausgegeben wird. Und schneller auf kleinen Rechnern.',
+      'sok-1.7.0': '<b>Ihre Mediathek, geprüft</b>: fehlende Folgen, Duplikate, Namen zum Korrigieren. Comics und Manga bekommen einen eigenen Ordner, und eine bessere Version kann die alte ersetzen.',
       'trueflac-0.1.2': '<b>Schneller unter Linux</b>, mit denselben Ergebnissen: vier Titel gleichzeitig brauchen etwa 8 s statt 40.',
       'fret-1.0.0': '<b>Erste öffentliche Version.</b> Jede Datei reist als Paket bis in Ihren Ordner.',
       'trueflac-0.1.1': 'Die Seite auf PyPI zeigt das Logo und funktionierende Links.',
