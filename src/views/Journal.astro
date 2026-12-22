@@ -7,7 +7,7 @@ import Render from '../components/Render.astro';
 import { LOCALES, langOf, localize } from '../i18n/config';
 import { t, fill } from '../i18n';
 import { SOURCES, isProduct, product, source, type ProductId } from '../lib/family';
-import { getReleases, noteKey, type Release } from '../lib/releases';
+import { getReleases, noteKey, noteOf, type Release } from '../lib/releases';
 
 const lang = langOf(Astro.url.pathname);
 const text = t(lang);
@@ -59,7 +59,6 @@ const marks = ofYear.slice().reverse().map((r) => {
 const today = new Date();
 const todayX = today.getUTCFullYear() === year ? ((today.getTime() - start) / span) * 100 : null;
 
-const note = (r: Release) => j.notes[noteKey(r)] ?? r.headline ?? '';
 const featured = j.featured[noteKey(latest)];
 const latestProduct = product(latest.source);
 const short = latest.version.replace(/\.0$/, '');
@@ -97,7 +96,7 @@ const counts = Object.fromEntries(SOURCES.map((s) => [s.id, releases.filter((r) 
         ) : (
           <>
             <h2 class="d">{latestProduct.name} {short}.</h2>
-            <p class="muted" set:html={note(latest)} />
+            <p class="muted" set:html={noteOf(latest, lang)} />
           </>
         )}
         <div class="acts">
@@ -120,7 +119,7 @@ const counts = Object.fromEntries(SOURCES.map((s) => [s.id, releases.filter((r) 
           <time class="when" datetime={r.date}>{date.format(day(r.date))}</time>
           <span class="who"><span class="dot" style={`--c:${source(r.source).color}`}></span>{source(r.source).name}</span>
           <h3 class="v">{r.version}</h3>
-          <p class="what" set:html={note(r)} />
+          <p class="what" set:html={noteOf(r, lang)} />
           <span class="kind"><span class="mono">{j.kinds[r.kind]}</span><a class="link" href={r.url} aria-label={`${j.all.notes}, ${source(r.source).name} ${r.version}`}>{j.all.notes}</a></span>
         </article>
       ))}

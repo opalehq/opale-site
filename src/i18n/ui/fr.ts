@@ -261,6 +261,15 @@ const fr: Dict = {
       hud: 'Dernière version · <b>{date}</b>',
     },
     featured: {
+      'fret-1.1.0': {
+        title: 'Fret 1.1. <span>En ordre.</span>',
+        lead: 'L’entrepôt s’organise. Les envois se rangent seuls dans le bon dossier, et Fret vous prévient quand ils sont terminés. Rien ne change tant que vous ne l’avez pas réglé.',
+        points: [
+          '<b>Des allées</b> : des dossiers avec leurs règles, par extension, transporteur ou mot du nom.',
+          '<b>Un message par envoi</b>, par ntfy ou un webhook, quand tout est livré et déballé.',
+          'Des statistiques par transporteur et par transitaire, et un registre qui peut se nettoyer seul.',
+        ],
+      },
       'fret-1.0.0': {
         title: 'Fret 1.0. <span>La première.</span>',
         lead: 'La première version publique de Fret. Collez des liens : chaque fichier devient un colis, avec son étiquette et son numéro de suivi, et arrive dans votre dossier.',
@@ -280,6 +289,10 @@ const fr: Dict = {
     },
     kinds: { major: 'Majeure', minor: 'Nouveautés', patch: 'Correctif' },
     notes: {
+      'fret-1.1.0': '<b>L’entrepôt s’organise</b> : des allées pour trier les envois, une notification à l’arrivée et des statistiques.',
+      'fret-1.0.1': '<b>Des reprises plus sûres</b> : une coupure ne risque plus d’abîmer un fichier.',
+      'trueflac-0.2.0': '<b>La vraie résolution</b> : repère un CD gonflé en « hi-res ». Et plus rapide sur les petites machines.',
+      'sok-1.7.0': '<b>Votre médiathèque, vérifiée</b> : épisodes manquants, doublons, noms à corriger. Les BD et mangas ont leur dossier, et une meilleure version peut remplacer l’ancienne.',
       'trueflac-0.1.2': '<b>Plus rapide sous Linux</b>, avec les mêmes verdicts : quatre morceaux à la fois prennent environ 8 s au lieu de 40.',
       'fret-1.0.0': '<b>Première version publique.</b> Chaque fichier voyage comme un colis, jusqu’à votre dossier.',
       'trueflac-0.1.1': 'Sa page sur PyPI affiche le logo et des liens qui fonctionnent.',

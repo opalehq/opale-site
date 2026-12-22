@@ -2,7 +2,7 @@
 import { LOCALES, localize, type Lang } from '../i18n/config';
 import { t } from '../i18n';
 import { source } from './family';
-import { getReleases, noteKey } from './releases';
+import { getReleases, noteKey, noteOf } from './releases';
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const plain = (html: string) => html.replace(/<[^>]+>/g, '');
@@ -14,7 +14,7 @@ export async function journalFeed(lang: Lang, site: URL): Promise<Response> {
   const self = new URL(localize('/journal.xml', lang), site).href;
   const items = releases.map((r) => {
     const name = `${source(r.source).name} ${r.version}`;
-    const note = plain(text.notes[noteKey(r)] ?? r.headline ?? '');
+    const note = plain(noteOf(r, lang));
     return `    <item>
       <title>${esc(name)}</title>
       <link>${esc(r.url)}</link>
