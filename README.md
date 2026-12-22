@@ -10,9 +10,10 @@ Built with [Astro](https://astro.build) and Tailwind CSS 4, served as static pag
 
 ```sh
 pnpm install
-pnpm dev          # http://localhost:4321
-pnpm build        # the static site in dist/
-pnpm check:i18n   # every language has every text of English
+pnpm dev           # http://localhost:4321
+pnpm build         # the static site in dist/
+pnpm check:i18n    # every language has every text of English
+pnpm check:journal # every release on GitHub has its note in the journal
 ```
 
 ## How it is made
@@ -33,7 +34,9 @@ pnpm check:i18n   # every language has every text of English
   releases of each product and tool at build time (`src/lib/releases.ts`). The front of the journal always shows the
   latest release of a product. Without network, the last known list is used. A
   `GITHUB_TOKEN` in the environment lifts the API limit. The short note of each release is written in the language
-  files (`journal.notes`, key `<id>-<version>`), in the eight languages. Without a note, the English journal shows the
+  files (`journal.notes`, key `<id>-<version>`), in the eight languages. Write it before the release: it stays
+  hidden from the page until the release is on GitHub. `pnpm check:journal` lists the releases without a note, and
+  `pnpm check:journal sok-1.8.0` also checks one that is not out yet. Without a note, the English journal shows the
   first line of the GitHub summary and the other languages show only the version, its date and its kind.
   `journal.featured` holds the longer text of the front, optional.
 - **Renders.** The stones are rendered with Blender (`3d/`, see `3d/RENDU.md`). The stills are in `public/img/`, lit
