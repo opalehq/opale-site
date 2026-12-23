@@ -251,8 +251,7 @@ const pt: Dict = {
     since: 'Desde {month}.',
     numbers: ['Zero', 'Uma', 'Duas', 'Três', 'Quatro', 'Cinco', 'Seis', 'Sete', 'Oito', 'Nove', 'Dez', 'Onze', 'Doze', 'Treze', 'Catorze', 'Quinze', 'Dezasseis', 'Dezassete', 'Dezoito', 'Dezanove', 'Vinte'],
     lead: 'Tudo o que saiu da oficina este ano, programa a programa. Cada versão é publicada no GitHub com as suas notas, e chega aqui no próprio dia.',
-    ruler: 'As versões de {year}, mês a mês.',
-    today: 'Hoje',
+    year: 'As versões de {year}, mês a mês.',
     hudTop: '{year} · <b>{count} {releases}</b>',
     latest: {
       tag: '{date} · Última versão',

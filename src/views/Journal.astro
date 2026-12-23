@@ -1,7 +1,7 @@
 ---
 // The journal: every release of the family, read from GitHub at build time.
-// The year as a ruler, the latest release in front, then every release as
-// layers, newest on top.
+// The year with one line per program, the latest release in front, then every
+// release as layers, newest on top.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Render from '../components/Render.astro';
 import { LOCALES, langOf, localize } from '../i18n/config';
@@ -13,7 +13,7 @@ const lang = langOf(Astro.url.pathname);
 const text = t(lang);
 const j = text.journal;
 const releases = await getReleases();
-// The ruler and the list show every release; the front page shows the latest
+// The year and the list show every release; the front page shows the latest
 // release of a product (a tool has a chip, not a stone, and stays out of the front).
 const latest = releases.find((r): r is Release & { source: ProductId } => isProduct(r.source))!;
 
@@ -21,8 +21,9 @@ const day = (iso: string) => new Date(`${iso}T12:00:00Z`);
 const date = new Intl.DateTimeFormat(LOCALES[lang], { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 const month = new Intl.DateTimeFormat(LOCALES[lang], { month: 'long', timeZone: 'UTC' });
 const monthShort = new Intl.DateTimeFormat(LOCALES[lang], { month: 'short', timeZone: 'UTC' });
+const monthLetter = new Intl.DateTimeFormat(LOCALES[lang], { month: 'narrow', timeZone: 'UTC' });
 
-// The year of the ruler: the year of the latest release.
+// The year shown on top: the year of the latest release.
 const year = Number(releases[0].date.slice(0, 4));
 const ofYear = releases.filter((r) => r.date.startsWith(String(year)));
 const count = ofYear.length;
@@ -42,22 +43,33 @@ const at = (iso: string) => ((day(iso).getTime() - start) / span) * 100;
 const months = Array.from({ length: 12 }, (_, i) => ({
   left: ((Date.UTC(year, i, 1) - start) / span) * 100,
   label: monthShort.format(new Date(Date.UTC(year, i, 15))).replace('.', ''),
+  letter: monthLetter.format(new Date(Date.UTC(year, i, 15))),
 }));
-// Releases close in time stack up, so their versions stay readable: each step is as tall
-// as a label and its dot, and a lower label is drawn over the taller stems behind it.
-// A major release stands a little taller; a release near others stands one step above the
-// tallest of them.
-const placed: { x: number; h: number }[] = [];
-const marks = ofYear.slice().reverse().map((r) => {
-  const x = at(r.date);
-  const below = placed.filter((p) => Math.abs(p.x - x) < 2.6);
-  const own = 34 + (r.kind === 'major' ? 12 : 0);
-  const h = below.length ? Math.max(own, Math.max(...below.map((p) => p.h)) + 32) : own;
-  placed.push({ x, h });
-  return { r, x, near: below.length, h };
-});
-const today = new Date();
-const todayX = today.getUTCFullYear() === year ? ((today.getTime() - start) / span) * 100 : null;
+// One line per program, a dot per release: the height does not depend on the number of releases.
+// Dots too close to tell apart are spread around their dates, just enough to count them. The
+// gap is a share of the line, so a phone, where the line is short, has positions of its own.
+const GAP = { wide: 1.6, phone: 3.2 };
+function spread(dates: number[], gap: number): number[] {
+  const step = Math.min(gap, 100 / dates.length);
+  const groups: { sum: number; n: number }[] = [];
+  const first = (g: { sum: number; n: number }) => Math.min(Math.max(g.sum / g.n - ((g.n - 1) * step) / 2, 0), 100 - (g.n - 1) * step);
+  for (const x of dates) {
+    groups.push({ sum: x, n: 1 });
+    while (groups.length > 1) {
+      const [a, b] = groups.slice(-2);
+      if (first(b) - (first(a) + (a.n - 1) * step) >= step) break;
+      groups.splice(-2, 2, { sum: a.sum + b.sum, n: a.n + b.n });
+    }
+  }
+  return groups.flatMap((g) => Array.from({ length: g.n }, (_, i) => first(g) + i * step));
+}
+const lines = SOURCES.map((s) => {
+  const own = ofYear.filter((r) => r.source === s.id).reverse();
+  const dates = own.map((r) => at(r.date));
+  const wide = spread(dates, GAP.wide);
+  const phone = spread(dates, GAP.phone);
+  return { s, last: own.at(-1)?.version, dots: own.map((r, i) => ({ kind: r.kind, wide: wide[i], phone: phone[i] })) };
+}).filter((line) => line.dots.length);
 
 const featured = j.featured[noteKey(latest)];
 const latestProduct = product(latest.source);
@@ -73,12 +85,17 @@ const counts = Object.fromEntries(SOURCES.map((s) => [s.id, releases.filter((r) 
       <h1 class="d">{title} <span>{since}</span></h1>
       <p class="lead">{j.lead}</p>
     </div>
-    <div class="ruler" role="img" aria-label={fill(j.ruler, { year })}>
-      {months.map((m) => <span class="m" style={`left:${m.left.toFixed(2)}%`}><span>{m.label}</span></span>)}
-      {marks.map(({ r, x, near, h }) => (
-        <span class="r" style={`left:${x.toFixed(2)}%;color:${source(r.source).color};z-index:${20 - near}`}><em>{r.version}</em><b></b><i style={`height:${h}px`}></i></span>
+    <div class="year" role="img" aria-label={fill(j.year, { year })}>
+      {lines.map(({ s, last, dots }) => (
+        <div class="line">
+          <span class="name"><span class="dot" style={`--c:${s.color}`}></span>{s.name}</span>
+          <span class="track">{dots.map((d) => <i class={d.kind} style={`--x:${d.wide.toFixed(2)}%;--xs:${d.phone.toFixed(2)}%;background:${s.color}`}></i>)}</span>
+          <span class="last">{last}</span>
+        </div>
       ))}
-      {todayX !== null && <span class="now" style={`left:${todayX.toFixed(2)}%`}>{j.today}</span>}
+      <div class="line months">
+        <span class="track">{months.map((m) => <span class="m" style={`left:${m.left.toFixed(2)}%`}><span class="long">{m.label}</span><span class="letter">{m.letter}</span></span>)}</span>
+      </div>
     </div>
   </section>
 
@@ -135,22 +152,25 @@ const counts = Object.fromEntries(SOURCES.map((s) => [s.id, releases.filter((r) 
 </BaseLayout>
 
 <style is:global>
-  /* Opening: the count, then the year as a ruler, each release a mark on it. */
+  /* Opening: the count, then the year, a line per program and a dot per release. */
   .j-top { padding: 128px 0 0; }
   .j-top .row6 { align-items: end; }
   .j-top h1 { grid-column: 1 / span 4; font-size: clamp(60px, 9.6vw, 176px); }
   .j-top h1 span { color: var(--muted); display: block; }
   .j-top .lead { grid-column: 5 / span 2; color: var(--muted); padding-bottom: 12px; }
 
-  .ruler { position: relative; margin: 11vh var(--gut) 0; height: 118px; border-bottom: 1px solid var(--line-strong); }
-  .ruler .m { position: absolute; bottom: 0; height: 10px; border-left: 1px solid var(--line-strong); }
-  .ruler .m span { position: absolute; top: 16px; left: 6px; font: 400 11px/1 var(--mono); color: var(--faint); text-transform: uppercase; }
-  .ruler .r { position: absolute; bottom: 0; display: grid; justify-items: center; translate: -50% 0; }
-  .ruler .r i { width: 1px; background: currentColor; }
-  .ruler .r b { width: 9px; height: 9px; border-radius: 50%; background: currentColor; margin-bottom: 4px; }
-  .ruler .r em { font: 400 11px/1 var(--mono); font-style: normal; color: var(--ink); margin-bottom: 6px; white-space: nowrap; padding: 1px 3px; background: var(--bg); }
-  .ruler .now { position: absolute; bottom: -34px; translate: -50% 0; font: 400 11px/1 var(--mono); color: var(--faint); text-transform: uppercase; white-space: nowrap; }
-  .ruler .now::before { content: ""; position: absolute; left: 50%; bottom: 18px; height: 26px; border-left: 1px dashed var(--line-strong); }
+  .year { margin: 9vh var(--gut) 0; }
+  .year .line { display: grid; grid-template-columns: 1fr 4fr 1fr; align-items: center; height: 56px; border-top: 1px solid var(--line); }
+  .year .name { padding-left: 12px; font-size: 15px; white-space: nowrap; }
+  .year .last { padding-left: 12px; font: 400 12px/1 var(--mono); }
+  .year .track { position: relative; grid-column: 2; height: 100%; }
+  .year i { position: absolute; left: var(--x); top: 50%; width: 9px; height: 9px; border-radius: 50%; translate: -50% -50%; }
+  .year i.major { width: 15px; height: 15px; }
+  .year i.patch { width: 6px; height: 6px; }
+  .year .months { height: 30px; border-color: var(--line-strong); }
+  .year .m { position: absolute; top: 0; height: 10px; border-left: 1px solid var(--line-strong); }
+  .year .m span { position: absolute; top: 14px; left: 6px; font: 400 11px/1 var(--mono); color: var(--faint); text-transform: uppercase; }
+  .year .m .letter { display: none; }
 
   /* The latest release, in front, with its stone. */
   .latest { padding: 18vh 0 10vh; }
@@ -196,7 +216,13 @@ const counts = Object.fromEntries(SOURCES.map((s) => [s.id, releases.filter((r) 
     .j-top h1, .j-top .lead, .latest .pic, .latest .txt, .feed p, .feed .code { grid-column: 1 / -1; }
     .j-top h1 { font-size: clamp(48px, 14vw, 96px); }
     .j-top .lead { margin-top: 22px; }
-    .ruler .m span, .ruler .r em { display: none; }
+    .year .line { grid-template-columns: 84px 1fr 52px; }
+    .year .last { padding: 0 8px 0 0; text-align: right; }
+    .year i { left: var(--xs); width: 5px; height: 5px; }
+    .year i.major { width: 9px; height: 9px; }
+    .year i.patch { width: 4px; height: 4px; }
+    .year .m .long { display: none; }
+    .year .m .letter { display: block; left: 4px; }
     .rel { grid-template-columns: 1fr 1fr; row-gap: 8px; }
     .rel .what { grid-column: 1 / -1; }
     .rel .kind { text-align: left; justify-items: start; }
