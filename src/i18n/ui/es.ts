@@ -291,6 +291,8 @@ const es: Dict = {
     notes: {
       'fret-1.1.0': '<b>El almacén se organiza</b>: pasillos para ordenar los envíos, una notificación a la llegada y estadísticas.',
       'fret-1.0.1': '<b>Reanudaciones más seguras</b>: un corte ya no puede dañar un archivo.',
+      'sok-1.8.0': '<b>Toda su mediateca en pósteres</b>: renombre archivos a mano, añada los subtítulos que faltan. Los vídeos AVI pasan a MKV, y un torrent terminado se ordena enseguida.',
+      'trueflac-0.2.1': '<b>Un clic no es un códec</b>: un archivo auténtico con clics ya no se marca como sospechoso.',
       'trueflac-0.2.0': '<b>La resolución real</b>: detecta un CD que se hace pasar por «hi-res». Y más rápido en equipos pequeños.',
       'sok-1.7.0': '<b>Su mediateca, revisada</b>: episodios que faltan, duplicados, nombres por corregir. Los cómics y el manga tienen su propia carpeta, y una versión mejor puede sustituir a la antigua.',
       'trueflac-0.1.2': '<b>Más rápido en Linux</b>, con los mismos veredictos: cuatro pistas a la vez tardan unos 8 s en lugar de 40.',

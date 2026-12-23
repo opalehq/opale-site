@@ -291,6 +291,8 @@ const pt: Dict = {
     notes: {
       'fret-1.1.0': '<b>O armazém organiza-se</b>: corredores para ordenar os envios, uma notificação à chegada e estatísticas.',
       'fret-1.0.1': '<b>Retomas mais seguras</b>: um corte já não arrisca danificar um ficheiro.',
+      'sok-1.8.0': '<b>Toda a sua mediateca em cartazes</b>: mude o nome de ficheiros à mão, adicione as legendas em falta. Os vídeos AVI passam a MKV, e um torrent terminado é arrumado de imediato.',
+      'trueflac-0.2.1': '<b>Um estalido não é um codec</b>: um ficheiro genuíno com estalidos já não é dado como suspeito.',
       'trueflac-0.2.0': '<b>A verdadeira resolução</b>: deteta um CD que se faz passar por «hi-res». E mais rápido em máquinas pequenas.',
       'sok-1.7.0': '<b>A sua mediateca, verificada</b>: episódios em falta, duplicados, nomes a corrigir. A banda desenhada e a manga têm a sua pasta, e uma versão melhor pode substituir a antiga.',
       'trueflac-0.1.2': '<b>Mais rápido em Linux</b>, com os mesmos veredictos: quatro faixas ao mesmo tempo demoram cerca de 8 s em vez de 40.',
