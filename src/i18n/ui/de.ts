@@ -251,8 +251,7 @@ const de: Dict = {
     since: 'Seit {month}.',
     numbers: ['Null', 'Eine', 'Zwei', 'Drei', 'Vier', 'Fünf', 'Sechs', 'Sieben', 'Acht', 'Neun', 'Zehn', 'Elf', 'Zwölf', 'Dreizehn', 'Vierzehn', 'Fünfzehn', 'Sechzehn', 'Siebzehn', 'Achtzehn', 'Neunzehn', 'Zwanzig'],
     lead: 'Alles, was die Werkstatt dieses Jahr verlassen hat, Programm für Programm. Jede Version wird mit ihren Notizen auf GitHub veröffentlicht und erscheint noch am selben Tag hier.',
-    ruler: 'Die Versionen von {year}, Monat für Monat.',
-    today: 'Heute',
+    year: 'Die Versionen von {year}, Monat für Monat.',
     hudTop: '{year} · <b>{count} {releases}</b>',
     latest: {
       tag: '{date} · Neueste Version',
