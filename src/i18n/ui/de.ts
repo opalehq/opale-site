@@ -291,6 +291,8 @@ const de: Dict = {
     notes: {
       'fret-1.1.0': '<b>Das Lager bekommt Ordnung</b>: Gänge zum Sortieren der Sendungen, eine Benachrichtigung bei der Ankunft und Statistiken.',
       'fret-1.0.1': '<b>Sichereres Fortsetzen</b>: Ein Abbruch kann keine Datei mehr beschädigen.',
+      'sok-1.8.0': '<b>Ihre ganze Mediathek als Poster</b>: Dateien von Hand umbenennen, fehlende Untertitel hinzufügen. AVI-Videos werden zu MKV, und ein fertiger Torrent wird sofort sortiert.',
+      'trueflac-0.2.1': '<b>Ein Knackser ist kein Codec</b>: eine echte Datei mit Knacksern gilt nicht mehr als verdächtig.',
       'trueflac-0.2.0': '<b>Die echte Auflösung</b>: erkennt eine CD, die als „Hi-Res“ ausgegeben wird. Und schneller auf kleinen Rechnern.',
       'sok-1.7.0': '<b>Ihre Mediathek, geprüft</b>: fehlende Folgen, Duplikate, Namen zum Korrigieren. Comics und Manga bekommen einen eigenen Ordner, und eine bessere Version kann die alte ersetzen.',
       'trueflac-0.1.2': '<b>Schneller unter Linux</b>, mit denselben Ergebnissen: vier Titel gleichzeitig brauchen etwa 8 s statt 40.',

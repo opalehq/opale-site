@@ -293,6 +293,8 @@ const en = {
     notes: {
       'fret-1.1.0': '<b>The warehouse gets organised</b>: aisles to sort the shipments, a notification on arrival, and statistics.',
       'fret-1.0.1': '<b>Safer resumes</b>: a cut no longer risks damaging a file.',
+      'sok-1.8.0': '<b>Your whole library, as posters</b>: rename files by hand, add the missing subtitles. AVI videos become MKV, and a finished torrent is sorted at once.',
+      'trueflac-0.2.1': '<b>A click is not a codec</b>: a genuine file with clicks is no longer called suspect.',
       'trueflac-0.2.0': '<b>The real resolution</b>: spots a CD passed off as “hi-res”. And faster on small machines.',
       'sok-1.7.0': '<b>Your library, checked</b>: missing episodes, duplicates, names to fix. Comics and manga get their own folder, and a better version can replace the old one.',
       'trueflac-0.1.2': '<b>Faster on Linux</b>, with the same verdicts: four tracks at once take about 8 s instead of 40.',
