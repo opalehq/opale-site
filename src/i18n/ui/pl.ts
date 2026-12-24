@@ -260,6 +260,15 @@ const pl: Dict = {
       hud: 'Najnowsza wersja · <b>{date}</b>',
     },
     featured: {
+      'fret-1.2.0': {
+        title: 'Fret 1.2. <span>Szybciej.</span>',
+        lead: 'Jedno wolne połączenie nie wstrzymuje już całego pliku, a hosting, który ogranicza połączenia, nie powoduje już niepowodzenia paczki.',
+        points: [
+          '<b>Każde połączenie pracuje</b> do ostatniego bajtu: to, które skończyło, pomaga najwolniejszemu.',
+          '<b>Poznane limity</b>: Fret pracuje dalej z połączeniami, które przyjmuje dany hosting, i je zapamiętuje.',
+          '<b>S.O.K Server</b> powiadomiony o tym, co doręczono: od razu porządkuje to w Państwa bibliotece.',
+        ],
+      },
       'fret-1.1.0': {
         title: 'Fret 1.1. <span>Porządek.</span>',
         lead: 'Porządek w magazynie. Przesyłki same trafiają do właściwego folderu, a Fret powiadamia, gdy się zakończą. Nic się nie zmienia, dopóki nie zostanie to ustawione.',
@@ -288,6 +297,7 @@ const pl: Dict = {
     },
     kinds: { major: 'Główna', minor: 'Nowości', patch: 'Poprawka' },
     notes: {
+      'fret-1.2.0': '<b>Koniec czekania na najwolniejsze połączenie</b>: każde pracuje do ostatniego bajtu. A S.O.K Server od razu porządkuje to, co doręczono.',
       'fret-1.1.0': '<b>Porządek w magazynie</b>: alejki do sortowania przesyłek, powiadomienie po dostarczeniu i statystyki.',
       'fret-1.0.1': '<b>Bezpieczniejsze wznawianie</b>: przerwanie nie grozi już uszkodzeniem pliku.',
       'sok-1.8.0': '<b>Cała biblioteka multimediów w plakatach</b>: ręczna zmiana nazw plików, dodawanie brakujących napisów. Wideo AVI staje się MKV, a ukończony torrent jest porządkowany od razu.',

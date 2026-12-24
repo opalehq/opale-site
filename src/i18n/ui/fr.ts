@@ -260,6 +260,15 @@ const fr: Dict = {
       hud: 'Dernière version · <b>{date}</b>',
     },
     featured: {
+      'fret-1.2.0': {
+        title: 'Fret 1.2. <span>Plus vite.</span>',
+        lead: 'Une connexion lente ne retient plus tout un fichier, et un hébergeur qui limite les connexions ne fait plus échouer le colis.',
+        points: [
+          '<b>Chaque connexion reste occupée</b> jusqu’au dernier octet : celle qui a fini aide la plus lente.',
+          '<b>Des limites apprises</b> : Fret continue avec les connexions que chaque hébergeur accepte, et s’en souvient.',
+          '<b>S.O.K Server</b> prévenu de ce qui est livré : il le range aussitôt dans votre médiathèque.',
+        ],
+      },
       'fret-1.1.0': {
         title: 'Fret 1.1. <span>En ordre.</span>',
         lead: 'L’entrepôt s’organise. Les envois se rangent seuls dans le bon dossier, et Fret vous prévient quand ils sont terminés. Rien ne change tant que vous ne l’avez pas réglé.',
@@ -288,6 +297,7 @@ const fr: Dict = {
     },
     kinds: { major: 'Majeure', minor: 'Nouveautés', patch: 'Correctif' },
     notes: {
+      'fret-1.2.0': '<b>On n’attend plus la connexion la plus lente</b> : chacune travaille jusqu’au dernier octet. Et S.O.K Server range aussitôt ce qui est livré.',
       'fret-1.1.0': '<b>L’entrepôt s’organise</b> : des allées pour trier les envois, une notification à l’arrivée et des statistiques.',
       'fret-1.0.1': '<b>Des reprises plus sûres</b> : une coupure ne risque plus d’abîmer un fichier.',
       'sok-1.8.0': '<b>Toute votre médiathèque en affiches</b> : renommez des fichiers à la main, ajoutez les sous-titres manquants. Les AVI deviennent des MKV, et un torrent terminé est rangé tout de suite.',

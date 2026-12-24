@@ -260,6 +260,15 @@ const es: Dict = {
       hud: 'Última versión · <b>{date}</b>',
     },
     featured: {
+      'fret-1.2.0': {
+        title: 'Fret 1.2. <span>Más rápido.</span>',
+        lead: 'Una conexión lenta ya no retiene todo un archivo, y un alojamiento que limita las conexiones ya no hace fallar el paquete.',
+        points: [
+          '<b>Cada conexión sigue ocupada</b> hasta el último byte: la que ha terminado ayuda a la más lenta.',
+          '<b>Límites aprendidos</b>: Fret sigue con las conexiones que cada alojamiento acepta, y lo recuerda.',
+          '<b>S.O.K Server</b> avisado de lo entregado: lo ordena al instante en su biblioteca.',
+        ],
+      },
       'fret-1.1.0': {
         title: 'Fret 1.1. <span>En orden.</span>',
         lead: 'El almacén se organiza. Los envíos se ordenan solos en la carpeta correcta, y Fret le avisa cuando terminan. Nada cambia hasta que usted lo configure.',
@@ -288,6 +297,7 @@ const es: Dict = {
     },
     kinds: { major: 'Mayor', minor: 'Novedades', patch: 'Corrección' },
     notes: {
+      'fret-1.2.0': '<b>Se acabó esperar a la conexión más lenta</b>: cada una trabaja hasta el último byte. Y S.O.K Server ordena al instante lo entregado.',
       'fret-1.1.0': '<b>El almacén se organiza</b>: pasillos para ordenar los envíos, una notificación a la llegada y estadísticas.',
       'fret-1.0.1': '<b>Reanudaciones más seguras</b>: un corte ya no puede dañar un archivo.',
       'sok-1.8.0': '<b>Toda su mediateca en pósteres</b>: renombre archivos a mano, añada los subtítulos que faltan. Los vídeos AVI pasan a MKV, y un torrent terminado se ordena enseguida.',

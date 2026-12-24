@@ -262,6 +262,15 @@ const en = {
       hud: 'Latest release · <b>{date}</b>',
     },
     featured: {
+      'fret-1.2.0': {
+        title: 'Fret 1.2. <span>Faster.</span>',
+        lead: 'One slow connection no longer holds up a whole file, and a host that limits connections no longer makes the parcel fail.',
+        points: [
+          '<b>Every connection stays busy</b> until the last byte: one that has finished helps the slowest.',
+          '<b>Limits learned</b>: Fret goes on with the connections each host accepts, and remembers it.',
+          '<b>S.O.K Server</b> told what was delivered: it sorts it into your library at once.',
+        ],
+      },
       'fret-1.1.0': {
         title: 'Fret 1.1. <span>In order.</span>',
         lead: 'The warehouse gets organised. Shipments sort themselves into the right folder, and Fret tells you when they are over. Nothing changes until you set it up.',
@@ -290,6 +299,7 @@ const en = {
     },
     kinds: { major: 'Major', minor: 'New features', patch: 'Fix' },
     notes: {
+      'fret-1.2.0': '<b>No more waiting for the slowest connection</b>: each one works until the last byte. And S.O.K Server sorts what is delivered at once.',
       'fret-1.1.0': '<b>The warehouse gets organised</b>: aisles to sort the shipments, a notification on arrival, and statistics.',
       'fret-1.0.1': '<b>Safer resumes</b>: a cut no longer risks damaging a file.',
       'sok-1.8.0': '<b>Your whole library, as posters</b>: rename files by hand, add the missing subtitles. AVI videos become MKV, and a finished torrent is sorted at once.',

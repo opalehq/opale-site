@@ -260,6 +260,15 @@ const de: Dict = {
       hud: 'Neueste Version · <b>{date}</b>',
     },
     featured: {
+      'fret-1.2.0': {
+        title: 'Fret 1.2. <span>Schneller.</span>',
+        lead: 'Eine langsame Verbindung hält nicht mehr die ganze Datei auf, und ein Hoster, der Verbindungen begrenzt, lässt das Paket nicht mehr scheitern.',
+        points: [
+          '<b>Jede Verbindung bleibt beschäftigt</b>, bis zum letzten Byte: Wer fertig ist, hilft der langsamsten.',
+          '<b>Gelernte Limits</b>: Fret macht mit den Verbindungen weiter, die jeder Hoster zulässt, und merkt es sich.',
+          '<b>S.O.K Server</b> erfährt, was zugestellt wurde, und sortiert es sofort in Ihre Mediathek ein.',
+        ],
+      },
       'fret-1.1.0': {
         title: 'Fret 1.1. <span>Aufgeräumt.</span>',
         lead: 'Das Lager bekommt Ordnung. Sendungen ordnen sich selbst in den richtigen Ordner ein, und Fret meldet sich, wenn sie abgeschlossen sind. Nichts ändert sich, solange Sie es nicht einrichten.',
@@ -288,6 +297,7 @@ const de: Dict = {
     },
     kinds: { major: 'Hauptversion', minor: 'Neuerungen', patch: 'Korrektur' },
     notes: {
+      'fret-1.2.0': '<b>Kein Warten mehr auf die langsamste Verbindung</b>: Jede arbeitet bis zum letzten Byte. Und S.O.K Server sortiert Zugestelltes sofort ein.',
       'fret-1.1.0': '<b>Das Lager bekommt Ordnung</b>: Gänge zum Sortieren der Sendungen, eine Benachrichtigung bei der Ankunft und Statistiken.',
       'fret-1.0.1': '<b>Sichereres Fortsetzen</b>: Ein Abbruch kann keine Datei mehr beschädigen.',
       'sok-1.8.0': '<b>Ihre ganze Mediathek als Poster</b>: Dateien von Hand umbenennen, fehlende Untertitel hinzufügen. AVI-Videos werden zu MKV, und ein fertiger Torrent wird sofort sortiert.',

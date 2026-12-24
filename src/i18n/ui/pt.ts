@@ -260,6 +260,15 @@ const pt: Dict = {
       hud: 'Última versão · <b>{date}</b>',
     },
     featured: {
+      'fret-1.2.0': {
+        title: 'Fret 1.2. <span>Mais rápido.</span>',
+        lead: 'Uma ligação lenta já não retém um ficheiro inteiro, e um serviço que limita as ligações já não faz falhar a encomenda.',
+        points: [
+          '<b>Cada ligação fica ocupada</b> até ao último byte: a que terminou ajuda a mais lenta.',
+          '<b>Limites aprendidos</b>: o Fret continua com as ligações que cada serviço aceita, e lembra-se disso.',
+          '<b>S.O.K Server</b> avisado do que foi entregue: arruma-o de imediato na sua biblioteca.',
+        ],
+      },
       'fret-1.1.0': {
         title: 'Fret 1.1. <span>Em ordem.</span>',
         lead: 'O armazém organiza-se. Os envios arrumam-se sozinhos na pasta certa, e o Fret avisa quando terminam. Nada muda enquanto não o configurar.',
@@ -288,6 +297,7 @@ const pt: Dict = {
     },
     kinds: { major: 'Principal', minor: 'Novidades', patch: 'Correção' },
     notes: {
+      'fret-1.2.0': '<b>Acabou a espera pela ligação mais lenta</b>: cada uma trabalha até ao último byte. E o S.O.K Server arruma de imediato o que é entregue.',
       'fret-1.1.0': '<b>O armazém organiza-se</b>: corredores para ordenar os envios, uma notificação à chegada e estatísticas.',
       'fret-1.0.1': '<b>Retomas mais seguras</b>: um corte já não arrisca danificar um ficheiro.',
       'sok-1.8.0': '<b>Toda a sua mediateca em cartazes</b>: mude o nome de ficheiros à mão, adicione as legendas em falta. Os vídeos AVI passam a MKV, e um torrent terminado é arrumado de imediato.',
