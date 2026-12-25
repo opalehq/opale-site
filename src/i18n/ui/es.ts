@@ -260,6 +260,15 @@ const es: Dict = {
       hud: 'Última versión · <b>{date}</b>',
     },
     featured: {
+      'fret-1.3.0': {
+        title: 'Fret 1.3. <span>Todo en un mismo lugar.</span>',
+        lead: 'Los torrents y usenet se unen a sus enlaces. Fret controla el cliente que ya utiliza, sigue cada descarga en el muelle y guarda el resultado en su almacén.',
+        points: [
+          '<b>Cuatro clientes</b>: qBittorrent y Transmission para los torrents, SABnzbd y NZBGet para usenet.',
+          '<b>Guardado sin dejar de compartir</b>: un torrent terminado llega al almacén sin ocupar el espacio dos veces en el mismo disco.',
+          '<b>Los archivos que usted elija</b>, antes de la salida o en camino.',
+        ],
+      },
       'fret-1.2.0': {
         title: 'Fret 1.2. <span>Más rápido.</span>',
         lead: 'Una conexión lenta ya no retiene todo un archivo, y un alojamiento que limita las conexiones ya no hace fallar el paquete.',
@@ -297,6 +306,7 @@ const es: Dict = {
     },
     kinds: { major: 'Mayor', minor: 'Novedades', patch: 'Corrección' },
     notes: {
+      'fret-1.3.0': '<b>Los torrents y usenet se unen a sus enlaces</b>: Fret controla el cliente que ya utiliza y guarda lo que descarga.',
       'fret-1.2.0': '<b>Se acabó esperar a la conexión más lenta</b>: cada una trabaja hasta el último byte. Y S.O.K Server ordena al instante lo entregado.',
       'fret-1.1.0': '<b>El almacén se organiza</b>: pasillos para ordenar los envíos, una notificación a la llegada y estadísticas.',
       'fret-1.0.1': '<b>Reanudaciones más seguras</b>: un corte ya no puede dañar un archivo.',

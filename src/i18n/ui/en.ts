@@ -262,6 +262,15 @@ const en = {
       hud: 'Latest release · <b>{date}</b>',
     },
     featured: {
+      'fret-1.3.0': {
+        title: 'Fret 1.3. <span>All in one place.</span>',
+        lead: 'Torrents and usenet join your links. Fret drives the client you already run, follows each download on the dock and stores the result in your warehouse.',
+        points: [
+          '<b>Four clients</b>: qBittorrent and Transmission for torrents, SABnzbd and NZBGet for usenet.',
+          '<b>Stored while shared</b>: a finished torrent joins the warehouse, without taking the space twice on the same disk.',
+          '<b>Your choice of files</b>, before departure or on the way.',
+        ],
+      },
       'fret-1.2.0': {
         title: 'Fret 1.2. <span>Faster.</span>',
         lead: 'One slow connection no longer holds up a whole file, and a host that limits connections no longer makes the parcel fail.',
@@ -299,6 +308,7 @@ const en = {
     },
     kinds: { major: 'Major', minor: 'New features', patch: 'Fix' },
     notes: {
+      'fret-1.3.0': '<b>Torrents and usenet join your links</b>: Fret drives the client you already run, then stores what it downloads.',
       'fret-1.2.0': '<b>No more waiting for the slowest connection</b>: each one works until the last byte. And S.O.K Server sorts what is delivered at once.',
       'fret-1.1.0': '<b>The warehouse gets organised</b>: aisles to sort the shipments, a notification on arrival, and statistics.',
       'fret-1.0.1': '<b>Safer resumes</b>: a cut no longer risks damaging a file.',

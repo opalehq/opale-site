@@ -260,6 +260,15 @@ const pt: Dict = {
       hud: 'Última versão · <b>{date}</b>',
     },
     featured: {
+      'fret-1.3.0': {
+        title: 'Fret 1.3. <span>Tudo no mesmo lugar.</span>',
+        lead: 'Os torrents e a usenet juntam-se às suas ligações. O Fret comanda o cliente que já utiliza, acompanha cada transferência no cais e arruma o resultado no seu armazém.',
+        points: [
+          '<b>Quatro clientes</b>: qBittorrent e Transmission para os torrents, SABnzbd e NZBGet para a usenet.',
+          '<b>Arrumado sem interromper a partilha</b>: um torrent terminado chega ao armazém sem ocupar o espaço duas vezes no mesmo disco.',
+          '<b>Os ficheiros que escolher</b>, antes da partida ou a caminho.',
+        ],
+      },
       'fret-1.2.0': {
         title: 'Fret 1.2. <span>Mais rápido.</span>',
         lead: 'Uma ligação lenta já não retém um ficheiro inteiro, e um serviço que limita as ligações já não faz falhar a encomenda.',
@@ -297,6 +306,7 @@ const pt: Dict = {
     },
     kinds: { major: 'Principal', minor: 'Novidades', patch: 'Correção' },
     notes: {
+      'fret-1.3.0': '<b>Os torrents e a usenet juntam-se às suas ligações</b>: o Fret comanda o cliente que já utiliza e arruma o que ele transfere.',
       'fret-1.2.0': '<b>Acabou a espera pela ligação mais lenta</b>: cada uma trabalha até ao último byte. E o S.O.K Server arruma de imediato o que é entregue.',
       'fret-1.1.0': '<b>O armazém organiza-se</b>: corredores para ordenar os envios, uma notificação à chegada e estatísticas.',
       'fret-1.0.1': '<b>Retomas mais seguras</b>: um corte já não arrisca danificar um ficheiro.',

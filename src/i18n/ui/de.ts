@@ -260,6 +260,15 @@ const de: Dict = {
       hud: 'Neueste Version · <b>{date}</b>',
     },
     featured: {
+      'fret-1.3.0': {
+        title: 'Fret 1.3. <span>Alles an einem Ort.</span>',
+        lead: 'Torrents und Usenet kommen zu Ihren Links. Fret steuert den Client, den Sie schon nutzen, verfolgt jeden Download an der Rampe und lagert das Ergebnis in Ihrem Lager ein.',
+        points: [
+          '<b>Vier Clients</b>: qBittorrent und Transmission für Torrents, SABnzbd und NZBGet für das Usenet.',
+          '<b>Eingelagert, ohne das Teilen zu beenden</b>: Ein fertiger Torrent kommt ins Lager, ohne auf derselben Festplatte doppelt Platz zu belegen.',
+          '<b>Dateien nach Ihrer Wahl</b>, vor der Abfahrt oder unterwegs.',
+        ],
+      },
       'fret-1.2.0': {
         title: 'Fret 1.2. <span>Schneller.</span>',
         lead: 'Eine langsame Verbindung hält nicht mehr die ganze Datei auf, und ein Hoster, der Verbindungen begrenzt, lässt das Paket nicht mehr scheitern.',
@@ -297,6 +306,7 @@ const de: Dict = {
     },
     kinds: { major: 'Hauptversion', minor: 'Neuerungen', patch: 'Korrektur' },
     notes: {
+      'fret-1.3.0': '<b>Torrents und Usenet kommen zu Ihren Links</b>: Fret steuert den Client, den Sie schon nutzen, und lagert ein, was er herunterlädt.',
       'fret-1.2.0': '<b>Kein Warten mehr auf die langsamste Verbindung</b>: Jede arbeitet bis zum letzten Byte. Und S.O.K Server sortiert Zugestelltes sofort ein.',
       'fret-1.1.0': '<b>Das Lager bekommt Ordnung</b>: Gänge zum Sortieren der Sendungen, eine Benachrichtigung bei der Ankunft und Statistiken.',
       'fret-1.0.1': '<b>Sichereres Fortsetzen</b>: Ein Abbruch kann keine Datei mehr beschädigen.',
